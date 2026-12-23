@@ -126,7 +126,13 @@ class SupabaseStore implements Store {
     const res = await fetch(`${this.url.replace(/\/$/, "")}/rest/v1/${path}`, {
       ...init,
       cache: "no-store",
-      headers: { apikey: this.key, authorization: `Bearer ${this.key}`, "content-type": "application/json", ...init?.headers },
+      headers: {
+        apikey: this.key,
+        // Only the older keys are JWTs. The newer sb_secret_ keys belong on the apikey header alone.
+        ...(this.key.startsWith("eyJ") && { authorization: `Bearer ${this.key}` }),
+        "content-type": "application/json",
+        ...init?.headers,
+      },
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(`Supabase returned ${res.status}`);

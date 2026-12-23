@@ -6,7 +6,7 @@ For developers whose AI agent needs its users to connect an app such as Slack or
 
 [![Watch the 25 second demo](docs/demo.jpg)](docs/demo.mp4)
 
-[Watch the demo video](docs/demo.mp4) (25 seconds) · Live site: not deployed yet, see [Run it](#run-it)
+[Watch the demo video](docs/demo.mp4) (25 seconds) · [Live site](https://preauth.chaitanyakalluri.tech)
 
 Built as a take-home for Composio's APM Integrations role.
 
