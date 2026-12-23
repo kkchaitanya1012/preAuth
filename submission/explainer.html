@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Pre-Auth: submission</title>
+<style>
+@page{size:A4;margin:16mm 17mm}
+*{box-sizing:border-box}body{font:10.4pt/1.5 Inter,"Helvetica Neue",Arial,sans-serif;color:#1b1f23;margin:0}
+h1{font-size:25pt;line-height:1.12;letter-spacing:-.02em;margin:0 0 3mm}h2{font-size:14.5pt;margin:8mm 0 2mm;letter-spacing:-.01em;break-after:avoid}
+p{margin:0 0 2.6mm}ul,ol{margin:0 0 3mm;padding-left:5mm}li{margin-bottom:1.3mm}
+a{color:#0b62c4}table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.5pt}th,td{text-align:left;vertical-align:top;padding:1.8mm 3mm 1.8mm 0;border-bottom:1px solid #d5dade}tr{break-inside:avoid}
+.links td:first-child{width:44mm;font-weight:600}.todo{background:#ffe9b8;padding:0 1.5mm}
+figure{margin:3mm 0 4mm;break-inside:avoid}img{width:84%;display:block;border-radius:2mm}figcaption{font-size:9pt;color:#555e67;margin-top:1.3mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+</style>
+<h1>Pre-Auth</h1>
+<p style="font-size:12.5pt">Type an app name. Find out what stands between you and a working Connect button, before you write any code.</p>
+<p>APM Integrations take-home, Chaitanya Kalluri</p>
+<table class="links">
+<tr><td>Live experience</td><td>{{LIVE}}</td></tr>
+<tr><td>Source and README</td><td>{{REPO}}</td></tr>
+<tr><td>Demo video</td><td>{{VIDEO}}</td></tr>
+</table>
+
+<h2>The problem, as I understand it</h2>
+<p>A <b>provider OAuth app</b> is how a provider such as Slack knows your product. You register it once, and the provider decides what it may do. Your <b>integration</b> is the code that uses it. A <b>connection</b> is one user agreeing to let it act for them.</p>
+<p>Approval attaches to the first, but users feel it in the third. An OAuth app can work for its developer and be refused for every customer. So "how hard is Slack?" has no answer. "How hard is it for <i>my customers</i> to <i>search messages</i> in Slack?" does. That sentence shaped the product.</p>
+
+<h2>What I built</h2>
+<ol>
+<li><b>Type any app.</b> Saved apps open at once. Otherwise an agent reads the provider's documents live.</li>
+<li><b>See what an agent can do there</b>, and how hard access is for you, your company and your customers.</li>
+<li><b>Tick actions and get one plan:</b> what your agent does, where you must step in, work and waiting time, and whether a video or manual review is needed.</li>
+<li><b>Check and share.</b> Every fact opens to its quote and source, and every page has a link.</li>
+</ol>
+<figure><img src="../docs/images/overview.png"><figcaption>Slack: the same action is easy for you and needs a review for your customers.</figcaption></figure>
+<figure><img src="../docs/images/guide.png"><figcaption>The plan opens with the verdict, who does what, and how long to expect.</figcaption></figure>
+
+<h2>Key decisions</h2>
+<table><tr><th>Decision</th><th>Why</th></tr>
+<tr><td>Rate each action for each audience, not the app</td><td>One score per app is wrong for most readers</td></tr>
+<tr><td>Ask only for the app name</td><td>My first version also asked for the action and audience. A developer new to an app cannot know those yet</td></tr>
+<tr><td>Mark each step Agent, "Agent drafts, you approve", or Only you</td><td>Logins, payments, terms and submissions stay with a person. Code enforces this</td></tr>
+<tr><td>Show work and waiting separately</td><td>Two hours of work and ten weeks of review are different problems</td></tr>
+<tr><td>Let code grant trust, not the model</td><td>Code re-reads each page and looks for the quote. A model cannot confirm its own claim</td></tr>
+<tr><td>Allow "Unknown"</td><td>A confident wrong answer costs more than an honest gap</td></tr></table>
+
+<h2>Scope</h2>
+<p>I put the effort into finding blockers early and proving them. The expensive surprise is learning in week three that you needed ten active workspaces before you could apply. I left out filling in provider consoles, accounts and teams, and producing 100 guides. Every finished run is saved, so the library can grow with use.</p>
+<table><tr><th>Example</th><th>Why it is included</th><th>For your customers</th></tr>
+<tr><td>Slack</td><td>Easy inside your workspace, hard outside it</td><td>Marketplace review, after 10 active workspaces</td></tr>
+<tr><td>WhatsApp</td><td>Proof is the work</td><td>App Review, with a recording for each permission</td></tr>
+<tr><td>LinkedIn</td><td>Who you are matters</td><td>Two reviews, only for registered organizations</td></tr>
+<tr><td>Swiggy</td><td>Access by invitation</td><td>Every application is reviewed</td></tr>
+<tr><td>Linear</td><td>Clients register themselves</td><td>Unknown: the sources do not settle it</td></tr>
+<tr><td>Notion</td><td>Unprepared live run: 2 min 5 s, $0.07</td><td>Easy for most actions</td></tr></table>
+
+<h2>How I used agents</h2>
+<p>One model step finds the app, one researches it, and one writes the guide from checked claims. Two steps are plain code: the first verifies quotes and grants trust labels, and the second corrects step owners, verdicts and times. Agents read twelve pages in a minute but are poor at knowing when they are wrong. I also used Claude Code to build the project and to check the evidence.</p>
+<figure><img src="../docs/images/live-run.png"><figcaption>A real run on Notion, an app with no saved guide.</figcaption></figure>
+
+<h2>What I tested, corrected and could not verify</h2>
+<ul>
+<li><b>Tested:</b> five official servers were contacted without signing in. This settled two questions left open in the Slack guide: the server address, and that clients cannot register themselves.</li>
+<li><b>Sourced:</b> every quote in the example guides was found again on its live page. With Claude Code, 13 important claims were also compared with the text around them. All held.</li>
+<li><b>Corrected:</b> an early Linear guide said Easy without enough proof. The first WhatsApp overview came back empty because Meta's documents were treated as third-party. Each led to a new rule in code.</li>
+<li><b>Not verified:</b> no sign-in, app registration or approval was attempted, so steps come from documents. No person has reviewed the guides yet. Hands-on times are estimates and are labelled that way.</li>
+</ul>
+
+<h2>What I learned</h2>
+<ul>
+<li><b>The hard part is often not technical.</b> Slack wants active workspaces and LinkedIn wants a registered organization. Code fixes neither.</li>
+<li><b>Requirements can be circular.</b> Slack's MCP server is closed to unlisted apps, but listing needs 10 active workspaces.</li>
+<li><b>Recordings are a common hidden cost.</b> Slack, WhatsApp, LinkedIn and Swiggy all ask for one.</li>
+<li><b>A real quote can still fail to support a claim.</b> Finding it is necessary but not enough.</li>
+<li><b>Prompts request, code guarantees.</b> Every rule that mattered moved into code with a test.</li>
+</ul>
+
+<h2>Limitations and next steps</h2>
+<p>Saved guides do not refresh themselves. A second model that challenges claims was planned but not built, and a full security audit has not been done. Next I would complete one real setup in Linear, have a person review each example, and watch three developers use a guide without help.</p>
+</html>

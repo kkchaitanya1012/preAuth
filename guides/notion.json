@@ -1,0 +1,617 @@
+{
+  "summary": "Your own and team use have self-serve routes, though some need a workspace owner; customers can authorize a public OAuth connection without Marketplace review.",
+  "summaryClaimIds": [
+    "c24",
+    "c27",
+    "c29",
+    "c33"
+  ],
+  "accessType": "mcp_auto",
+  "readyRoute": {
+    "text": "Connect to the hosted Notion MCP server at https://mcp.notion.com/mcp instead of building your own REST OAuth app. Only workspace members can connect; guests cannot.",
+    "claimIds": [
+      "c13",
+      "c15"
+    ]
+  },
+  "ownApp": {
+    "text": "For team automations, create an internal connection; you must be a workspace owner and share each page with it. For scripts acting as you, use a personal access token. For other workspaces, use a public OAuth integration with redirect URIs; each user authorizes it individually, and Marketplace review is not required to start.",
+    "claimIds": [
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c29",
+      "c30",
+      "c32",
+      "c33"
+    ]
+  },
+  "mcp": {
+    "url": {
+      "text": "https://mcp.notion.com/mcp (Streamable HTTP). The legacy SSE endpoint https://mcp.notion.com/sse will be retired on February 23, 2027.",
+      "claimIds": [
+        "c13",
+        "c14"
+      ]
+    },
+    "whoMayConnect": {
+      "text": "Only workspace members. Guests cannot connect.",
+      "claimIds": [
+        "c15"
+      ]
+    },
+    "registration": {
+      "text": "Clients use OAuth 2.0 Authorization Code with PKCE. Register once and store the result per issuer. A newly distributed client may publish a Client ID Metadata Document at a public HTTPS URL.",
+      "claimIds": [
+        "c12",
+        "c10",
+        "c11"
+      ]
+    },
+    "tools": {
+      "text": "Includes notion-search, notion-create-pages, notion-update-page and notion-get-self.",
+      "claimIds": [
+        "c20",
+        "c21",
+        "c22"
+      ]
+    },
+    "tokenLifetime": null,
+    "fallback": {
+      "text": "For headless use on Business and Enterprise plans, a workspace owner can create an MCP token in the Developer portal. The token works only with Notion MCP, not the REST API.",
+      "claimIds": [
+        "c16",
+        "c17",
+        "c18",
+        "c19"
+      ]
+    }
+  },
+  "actions": [
+    {
+      "name": "Search Notion",
+      "detail": "Search with the MCP tool notion-search.",
+      "claimIds": [
+        "c21"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "unknown",
+          "why": "The claims do not say whether connecting your own MCP client needs any approval.",
+          "claimIds": []
+        },
+        "team": {
+          "verdict": "unknown",
+          "why": "The claims do not say whether connecting your own MCP client needs any approval.",
+          "claimIds": []
+        },
+        "customers": {
+          "verdict": "unknown",
+          "why": "No claim says people outside your company can connect to Notion MCP through your product.",
+          "claimIds": []
+        }
+      },
+      "id": "search-notion"
+    },
+    {
+      "name": "Read content",
+      "detail": "Read existing content in a workspace with the Read content capability.",
+      "claimIds": [
+        "c1"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "A personal access token lets a script or trusted tool act as you, with no OAuth flow.",
+          "claimIds": [
+            "c1",
+            "c27",
+            "c28"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "A workspace owner can create an internal connection for team automations; pages must be shared with it.",
+          "claimIds": [
+            "c1",
+            "c24",
+            "c25",
+            "c26"
+          ]
+        },
+        "customers": {
+          "verdict": "easy",
+          "why": "A public OAuth integration can be installed in other workspaces within its scope, and Marketplace review is not required.",
+          "claimIds": [
+            "c1",
+            "c29",
+            "c32",
+            "c33"
+          ]
+        }
+      },
+      "id": "read-content"
+    },
+    {
+      "name": "Create content",
+      "detail": "Create new content with the Insert content capability; MCP offers notion-create-pages.",
+      "claimIds": [
+        "c3",
+        "c22"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "unknown",
+          "why": "The claims do not show which capabilities a personal access token has.",
+          "claimIds": []
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "A workspace owner can create an internal connection for team automations; pages must be shared with it.",
+          "claimIds": [
+            "c3",
+            "c24",
+            "c25",
+            "c26"
+          ]
+        },
+        "customers": {
+          "verdict": "easy",
+          "why": "A public OAuth integration can be installed in other workspaces within its scope, and Marketplace review is not required.",
+          "claimIds": [
+            "c3",
+            "c29",
+            "c32",
+            "c33"
+          ]
+        }
+      },
+      "id": "create-content"
+    },
+    {
+      "name": "Update content",
+      "detail": "Update existing content with the Update content capability; MCP offers notion-update-page.",
+      "claimIds": [
+        "c2",
+        "c22"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "unknown",
+          "why": "The claims do not show which capabilities a personal access token has.",
+          "claimIds": []
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "A workspace owner can create an internal connection for team automations; pages must be shared with it.",
+          "claimIds": [
+            "c2",
+            "c24",
+            "c25",
+            "c26"
+          ]
+        },
+        "customers": {
+          "verdict": "easy",
+          "why": "A public OAuth integration can be installed in other workspaces within its scope, and Marketplace review is not required.",
+          "claimIds": [
+            "c2",
+            "c29",
+            "c32",
+            "c33"
+          ]
+        }
+      },
+      "id": "update-content"
+    },
+    {
+      "name": "List users",
+      "detail": "List and retrieve users, with visible fields controlled by user capabilities.",
+      "claimIds": [
+        "c5"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "unknown",
+          "why": "The claims do not show which capabilities a personal access token has.",
+          "claimIds": []
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "A workspace owner can create an internal connection for team automations; pages must be shared with it.",
+          "claimIds": [
+            "c5",
+            "c24",
+            "c26"
+          ]
+        },
+        "customers": {
+          "verdict": "easy",
+          "why": "A public OAuth integration can be installed in other workspaces within its scope, and Marketplace review is not required.",
+          "claimIds": [
+            "c5",
+            "c29",
+            "c32",
+            "c33"
+          ]
+        }
+      },
+      "id": "list-users"
+    }
+  ],
+  "unsettled": [
+    {
+      "text": "Whether people outside your company can connect to Notion MCP through your product. The claims only say that workspace members can connect and guests cannot.",
+      "claimIds": [
+        "c15"
+      ]
+    },
+    {
+      "text": "Which capabilities a personal access token has, and who may create one.",
+      "claimIds": [
+        "c27",
+        "c28"
+      ]
+    },
+    {
+      "text": "It is unconfirmed that an MCP client with no existing registration or metadata document can use dynamic client registration through an advertised registration_endpoint.",
+      "claimIds": [
+        "c9"
+      ]
+    },
+    {
+      "text": "Identity scopes are granted only to clients the Notion team allows. The claims do not say how to ask.",
+      "claimIds": [
+        "c23"
+      ]
+    },
+    {
+      "text": "Marketplace listing is optional. Submissions are reviewed, with a response expected in 5 to 10 business days. Listing requires an installation scope of any workspace.",
+      "claimIds": [
+        "c34",
+        "c35",
+        "c37",
+        "c38"
+      ]
+    },
+    {
+      "text": "Token lifetimes and rate limits are not covered.",
+      "claimIds": []
+    }
+  ],
+  "version": 2,
+  "slug": "notion.com",
+  "app": {
+    "name": "Notion",
+    "domain": "notion.com",
+    "tagline": "All-in-one AI workspace where teams keep company knowledge, notes, docs, projects and tasks."
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-23",
+  "claims": [
+    {
+      "field": "capability",
+      "claim": "Read content capability gives a connection access to read existing content in a Notion workspace.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "This capability gives a connection access to read existing content in a Notion workspace",
+      "id": "c1",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Update content capability gives a connection permission to update existing content in a Notion workspace.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "This capability gives a connection permission to update existing content in a Notion workspace",
+      "id": "c2",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Insert content capability gives a connection permission to create new content in a Notion workspace.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "This capability gives a connection permission to create new content in a Notion workspace",
+      "id": "c3",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "A connection's agent access reaches only the Custom Agents selected in its Agent access tab.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "A connection reaches only the Custom Agents selected in its",
+      "id": "c4",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "User capabilities control what user objects show and grant access to listing users and retrieving a user.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "User capabilities control what user objects show, and they grant access to",
+      "id": "c5",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "When a page or database is shared with a connection, the connection can read and write that resource and its children.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "it can read and write to both that resource and its children.",
+      "id": "c6",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Notion's guidance is to request the fewest capabilities, because fewer capabilities make it more likely a workspace admin can install the connection.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "The fewer capabilities you request, the more likely a workspace admin will be able to install your connection.",
+      "id": "c7",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "For public connections, users must re-authenticate if the capabilities change after they last authenticated.",
+      "url": "https://developers.notion.com/reference/capabilities",
+      "quote": "users will need to re-authenticate with a connection if the capabilities are changed",
+      "id": "c8",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "An MCP client without an existing registration can use the advertised registration_endpoint for dynamic client registration.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "If you have neither an existing registration nor a metadata document, use the advertised",
+      "id": "c9",
+      "label": "unverified",
+      "note": "The quote does not mention registration_endpoint."
+    },
+    {
+      "field": "registration",
+      "claim": "The MCP guide says to register once and store the result per issuer.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "Register once and store the result per issuer.",
+      "id": "c10",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "An MCP client may publish a Client ID Metadata Document (CIMD) at a public HTTPS URL if it distributes a new client.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "you can publish a Client ID Metadata Document (CIMD) at a public HTTPS URL",
+      "id": "c11",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Notion MCP clients must support the OAuth 2.0 Authorization Code flow with PKCE.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "OAuth 2.0 Authorization Code flow with PKCE",
+      "id": "c12",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The official hosted Notion MCP remote server URL is https://mcp.notion.com/mcp using Streamable HTTP.",
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "quote": "The remote server URL is `https://mcp.notion.com/mcp`.",
+      "id": "c13",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Notion's legacy SSE endpoint https://mcp.notion.com/sse will be retired on February 23, 2027.",
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "quote": "`https://mcp.notion.com/sse`, on **February 23, 2027**.",
+      "id": "c14",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Only workspace members can connect Notion MCP; guests cannot.",
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "quote": "Only workspace members can connect Notion MCP.",
+      "id": "c15",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Notion MCP tokens for headless use are available on Business and Enterprise plans.",
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "quote": "Yes, on Business and Enterprise plans.",
+      "id": "c16",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "A workspace owner can create an MCP token in the Developer portal to use Notion MCP without interactive sign-in.",
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "quote": "A workspace owner can create an MCP token with",
+      "id": "c17",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Only workspace owners can create MCP tokens.",
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "quote": "Only workspace owners can create them.",
+      "id": "c18",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "An MCP access token works only with Notion MCP and not with the REST API.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "An MCP access token works only with Notion MCP.",
+      "id": "c19",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The Notion MCP tool notion-get-self returns the identity of the connected workspace and user.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "call `notion-get-self` with an empty object to",
+      "id": "c20",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The Notion MCP tool notion-search is used to search Notion.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "Use `notion-search` to search No",
+      "id": "c21",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Notion MCP exposes notion-create-pages and notion-update-page tools.",
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "quote": "`suggested_markdown` directly to `notion-create-pages` or `notion-update-page`",
+      "id": "c22",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "Notion grants identity scopes only to clients that the Notion team allows.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "quote": "Notion grants these identity scopes only to clients the Notion team allows.",
+      "id": "c23",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Internal connections require the creator to be a workspace owner.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "You are required to be a workspace owner to create a connection.",
+      "id": "c24",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Before an internal connection can work with a page, the page must be manually shared with the connection.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "the page must be manually shared with the connection",
+      "id": "c25",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Notion says to use an internal connection for team-owned workspace automations.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "Use an internal connection for team-owned workspace automations",
+      "id": "c26",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Notion says a personal access token should be used when a script, CLI workflow, Worker, or trusted tool should act as you.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "Use a PAT when a script, CLI workflow, Worker, or trusted tool should act as you.",
+      "id": "c27",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "A personal access token has no OAuth flow and no page picker.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "There is no OAuth flow and no page picker.",
+      "id": "c28",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "An OAuth integration can be installed in any Notion workspace within its installation scope.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "An OAuth integration can be installed in any Notion workspace within its",
+      "id": "c29",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "To create an OAuth integration, fill out the form with connection details including the redirect URI(s) under the OAuth configuration section.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section",
+      "id": "c30",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "With an OAuth integration, only the user who authorized it can interact with or share pages and databases with the connection.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "only that user is able to interact or share pages and databases with the connection.",
+      "id": "c31",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Each prospective user of an OAuth integration in a workspace must individually complete the auth flow.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "each prospective user needs to individually follow the auth flow for the connection.",
+      "id": "c32",
+      "label": "sourced"
+    },
+    {
+      "field": "timing",
+      "claim": "OAuth authorization for a public integration can start without Marketplace submission or review.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "quote": "Marketplace submission or review is not required.",
+      "id": "c33",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Only public connections with an installation scope set to any workspace can be listed on the Marketplace.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "quote": "Only public connections with an installation scope of",
+      "id": "c34",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Marketplace listing is optional for public connections, which can be used through their OAuth flow without listing.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "quote": "Listing on the Marketplace is optional and helps your connection reach a wider audience",
+      "id": "c35",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Publishing a Marketplace connection requires being a connection owner and an owner or admin of the Marketplace profile.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "quote": "and an owner or admin of your Marketplace profile.",
+      "id": "c36",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "The Notion team reviews every Marketplace listing submission.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "quote": "The Notion team reviews every listing submission.",
+      "id": "c37",
+      "label": "sourced"
+    },
+    {
+      "field": "timing",
+      "claim": "After Marketplace submission, Notion expects to respond within 5-10 business days by email.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "quote": "within 5-10 business days via email",
+      "id": "c38",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "If a Marketplace submission needs changes, Notion sends feedback and the developer can resubmit after updating.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "quote": "If changes are required, the Notion team sends feedback and you can resubmit after making updates.",
+      "id": "c39",
+      "label": "sourced"
+    },
+    {
+      "field": "other",
+      "claim": "Notion's Developer portal comparison lists the public integration Marketplace listing as optional and subject to review.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+      "quote": "Optional, subject to review.",
+      "id": "c40",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    }
+  ],
+  "kind": "overview"
+}

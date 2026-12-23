@@ -1,0 +1,513 @@
+{
+  "verdict": "easy",
+  "verdictSentence": "You can connect your own company's agent to Linear's official MCP server yourself to find and create issues; creating is the part that needs write access.",
+  "verdictClaimIds": [
+    "c1",
+    "c3"
+  ],
+  "accessType": "mcp_auto",
+  "readyRoute": {
+    "text": "Use Linear's official remote MCP server. You do not need to build your own OAuth app: the interactive setup uses OAuth 2.1 with dynamic client registration.",
+    "claimIds": [
+      "c1",
+      "c3"
+    ]
+  },
+  "ownApp": null,
+  "mcp": {
+    "url": {
+      "text": "https://mcp.linear.app/mcp (read and write by default). Read only: https://mcp.linear.app/mcp/readonly.",
+      "claimIds": [
+        "c2",
+        "c5"
+      ]
+    },
+    "whoMayConnect": null,
+    "registration": {
+      "text": "Dynamic client registration with OAuth 2.1 in the interactive setup flow.",
+      "claimIds": [
+        "c3"
+      ]
+    },
+    "tools": {
+      "text": "Finding, creating and updating issues, projects and comments.",
+      "claimIds": [
+        "c1"
+      ]
+    },
+    "tokenLifetime": {
+      "text": "Standard MCP OAuth connections start with a 25-day refresh window.",
+      "claimIds": [
+        "c7"
+      ]
+    },
+    "fallback": {
+      "text": "Instead of the interactive flow, you can pass an OAuth token or API key in an Authorization: Bearer header.",
+      "claimIds": [
+        "c9"
+      ]
+    }
+  },
+  "gates": {
+    "build": {
+      "summary": "Connect an MCP client to Linear's server and sign in. Read-write access is the default.",
+      "handsOn": null,
+      "waiting": null,
+      "claimIds": [
+        "c2",
+        "c3"
+      ]
+    },
+    "share": null,
+    "scale": null
+  },
+  "before": [
+    {
+      "text": "You can limit the connection to all the teams you can access or to a subset of them.",
+      "claimIds": [
+        "c6"
+      ]
+    },
+    {
+      "text": "Creating issues needs the read-write endpoint. The /mcp/readonly endpoint only exposes read tools.",
+      "claimIds": [
+        "c2",
+        "c5"
+      ]
+    }
+  ],
+  "scopes": [
+    {
+      "name": "read",
+      "review": "unknown",
+      "text": "For finding only: request just this scope on the standard /mcp endpoint. Creating issues needs more than read access; the default connection is read-write.",
+      "claimIds": [
+        "c4",
+        "c2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Add the Linear MCP server",
+      "detail": "Point your MCP client at https://mcp.linear.app/mcp, which covers both finding and creating. In Claude Code: claude mcp add --transport http linear-server https://mcp.linear.app/mcp",
+      "owner": "agent",
+      "kind": "configure",
+      "gate": "build",
+      "effort": "minutes",
+      "needs": [],
+      "claimIds": [
+        "c2",
+        "c8"
+      ]
+    },
+    {
+      "title": "Sign in and choose teams",
+      "detail": "Complete the OAuth sign-in with your Linear account. Choose all teams you can access or only some of them.",
+      "owner": "you",
+      "kind": "login",
+      "gate": "build",
+      "effort": "minutes",
+      "needs": [],
+      "claimIds": [
+        "c3",
+        "c6"
+      ]
+    },
+    {
+      "title": "Test finding and creating issues",
+      "detail": "Search for issues, projects and comments. Then create a test issue to confirm write access.",
+      "owner": "agent",
+      "kind": "test",
+      "gate": "build",
+      "effort": "minutes",
+      "needs": [],
+      "claimIds": [
+        "c1",
+        "c2"
+      ]
+    }
+  ],
+  "usersSee": null,
+  "blocked": null,
+  "unsettled": [
+    {
+      "text": "The claims do not say whether a Linear workspace admin has to allow an MCP connection before you can use it.",
+      "claimIds": []
+    },
+    {
+      "text": "The claims do not state rate limits for the MCP server.",
+      "claimIds": []
+    },
+    {
+      "text": "The 25-day figure is described as the starting refresh window. The claims do not say how it changes later or how often you must sign in again.",
+      "claimIds": [
+        "c7"
+      ]
+    },
+    {
+      "text": "Unconfirmed: if your client cannot refresh its credentials, you have to reconnect it to Linear.",
+      "claimIds": [
+        "c12"
+      ]
+    }
+  ],
+  "version": 2,
+  "slug": "linear.app_create-issues.find-issues_team",
+  "app": {
+    "name": "Linear",
+    "domain": "linear.app",
+    "tagline": "Issue tracking and project management for software teams."
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-23",
+  "claims": [
+    {
+      "field": "mcp",
+      "claim": "Linear's official remote MCP server has tools for finding, creating, and updating issues, projects, and comments.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "The Linear MCP server has tools available for finding, creating, and updating objects in Linear like issues, projects, and comments",
+      "id": "c1",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The Linear MCP server is at https://mcp.linear.app/mcp, with read-write access provided by default.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "Read-write access is provided through `https://mcp.linear.app/mcp` by default.",
+      "id": "c2",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The interactive MCP setup flow uses OAuth 2.1 with dynamic client registration.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "The interactive setup flow uses OAuth 2.1 with dynamic client registration.",
+      "id": "c3",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "For read-only MCP access, a client can request only the read OAuth scope on the standard /mcp endpoint.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "Use the standard `/mcp` endpoint, but only request the `read` OAuth scope.",
+      "id": "c4",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "A dedicated read-only MCP endpoint exists at https://mcp.linear.app/mcp/readonly.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "Connect to `https://mcp.linear.app/mcp/readonly`, which only ever exposes read tools.",
+      "id": "c5",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "When authenticating to the MCP server, the user can limit the connection to all accessible teams or a subset of teams.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "you have the option to configure your connection to either have access to all the teams you can access or a subset of teams",
+      "id": "c6",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Standard MCP OAuth connections start with a 25-day refresh window.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "Standard MCP OAuth connections start with a 25-day refresh window.",
+      "id": "c7",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Claude Code connects to the Linear MCP server with the command claude mcp add --transport http linear-server https://mcp.linear.app/mcp.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "claude mcp add --transport http linear-server https://mcp.linear.app/mcp",
+      "id": "c8",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The MCP server accepts an OAuth token or API key directly in an Authorization Bearer header instead of the interactive flow.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "The MCP server supports passing OAuth token and API keys directly in the `Authorization: Bearer <yourtoken>` header",
+      "id": "c9",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "For ChatGPT managed authorization, members need an active Linear account and access to the plugin and its included app in ChatGPT.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "Members need an active Linear account and access to the plugin and its included app in ChatGPT.",
+      "id": "c10",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "Members connected through managed authorization retain their existing Linear permissions.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "Members retain their existing Linear permissions.",
+      "id": "c11",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "If an MCP client cannot refresh its credentials after a 401 invalid_token response, the client must reconnect to Linear.",
+      "url": "https://linear.app/docs/mcp",
+      "quote": "If your client can’t refresh its credentials, reconnect it to Linear.",
+      "id": "c12",
+      "label": "unverified",
+      "note": "The quote does not mention invalid_token, 401."
+    },
+    {
+      "field": "registration",
+      "claim": "A developer creates an OAuth2 application in Linear and configures redirect callback URLs for it.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "configure the redirect callback URLs to your application",
+      "id": "c13",
+      "label": "unverified",
+      "note": "The quote does not mention 2."
+    },
+    {
+      "field": "registration",
+      "claim": "Linear recommends a separate workspace for managing an OAuth2 application, because each admin user of that workspace gets access to it.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "as each admin user will have access",
+      "id": "c14",
+      "label": "unverified",
+      "note": "The quote does not mention 2."
+    },
+    {
+      "field": "registration",
+      "claim": "An agent is set up by creating a new Application and configuring it as you would a standard OAuth application.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "configure the settings as you would for a standard OAuth application.",
+      "id": "c15",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The issues:create scope allows creating and updating issues, creating their attachments, and uploading files and images.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Allows creating and updating issues, creating their attachments, subscribing and unsubscribing from issues, and uploading files and images.",
+      "id": "c16",
+      "label": "unverified",
+      "note": "The quote does not mention issues:create."
+    },
+    {
+      "field": "capability",
+      "claim": "The comments:create scope allows creating new issue comments and uploading files and images, but does not allow editing comments.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Allows creating new issue comments and uploading files and images. Does not allow editing comments.",
+      "id": "c17",
+      "label": "unverified",
+      "note": "The quote does not mention comments:create."
+    },
+    {
+      "field": "capability",
+      "claim": "A comment-only integration can use the scopes read and comments:create without general write access.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "scope=read,comments:create HTTP/1.1",
+      "id": "c18",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "capability",
+      "claim": "A read-only customer integration using the app actor can request read and customer:read.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "actor=app&scope=read,customer:read HTTP/1.1",
+      "id": "c19",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "scopes",
+      "claim": "Scope timeSchedule:write is described as allowing creating and modifying time schedules.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "`timeSchedule:write` \\- Allows creating and modifying time schedules",
+      "id": "c20",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The admin scope grants access to admin-level endpoints and should be requested only when needed.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Grants access to admin-level endpoints. Request it only when needed.",
+      "id": "c21",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The oauth:create scope allows creating OAuth applications.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Allows creating OAuth applications.",
+      "id": "c22",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "scopes",
+      "claim": "The customView:read scope allows reading workspace-wide shared views, not team, project, or initiative views.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "Allows reading workspace-wide shared views, not team, project, or initiative views.",
+      "id": "c23",
+      "label": "unverified",
+      "note": "The quote does not mention customview:read."
+    },
+    {
+      "field": "scopes",
+      "claim": "The customer:read and customer:write scopes are for the app actor only.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "App actor only. Allows reading customer data.",
+      "id": "c24",
+      "label": "unverified",
+      "note": "The quote does not mention customer:read, customer:write."
+    },
+    {
+      "field": "scopes",
+      "claim": "The initiative:write scope is for the app actor only and allows writing initiatives.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "quote": "App actor only. Allows writing initiatives.",
+      "id": "c25",
+      "label": "unverified",
+      "note": "The quote does not mention initiative:write."
+    },
+    {
+      "field": "scopes",
+      "claim": "The app:assignable scope allows users to delegate issues to the app and does not enable ordinary issue assignment.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "| app:assignable | Allow the app to be assigned as a delegate on issues |",
+      "id": "c26",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The app:mentionable scope allows the app to be mentioned in issues, documents, and other editor surfaces.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "| app:mentionable | Allow the app to be mentioned in issues, documents, and other editor surfaces |",
+      "id": "c27",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "Agents cannot be added as project members or set as project leads, even with the app:assignable scope.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "Agents cannot be added as project members or set as project leads, even with the `app:assignable` scope.",
+      "id": "c28",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "Integrations using the actor=app mode cannot also request the admin scope.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "Note that integrations using the `actor=app` mode are not able to also request `admin` scope.",
+      "id": "c29",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "Adding actor=app to the authorization URL installs the app into a workspace instead of authenticating as the installing user.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "add the `actor=app` parameter to switch to an app installation rather than requesting authentication as the installing user",
+      "id": "c30",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Installing an agent with a workspace scope requires workspace admin permissions.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "_admin permissions are required_ to complete the installation.",
+      "id": "c31",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "It does not cost anything to develop agents in Linear.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "It does not cost anything to develop agents in Linear.",
+      "id": "c32",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Agents installed in a workspace do not count as billable users.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "agents installed in your workspace do not count as billable users.",
+      "id": "c33",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "To make an agent available to other workspaces, it must be submitted to Linear's integration directory.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "your agent to Linear’s integration directory.",
+      "id": "c34",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Linear generally does not accept scripts or apps built by hobbyists for the integration directory.",
+      "url": "https://linear.app/docs/integration-directory",
+      "quote": "We generally do not accept scripts, low-effort/vibe coded or apps built by hobbyists",
+      "id": "c35",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Linear accepts directory integrations built by formal companies.",
+      "url": "https://linear.app/docs/integration-directory",
+      "quote": "are built by formal companies",
+      "id": "c36",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Integration directory submission starts with a Linear form that includes a sample page for copy style and length.",
+      "url": "https://linear.app/docs/integration-directory",
+      "quote": "It includes a sample page to give you a sense of copy style and length.",
+      "id": "c37",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "The directory listing needs a color icon of 320px by 320px.",
+      "url": "https://linear.app/docs/integration-directory",
+      "quote": "Color icon 320px by 320px in .svg, .jpeg, or .png file format",
+      "id": "c38",
+      "label": "unverified",
+      "note": "The quote does not mention 320, 320."
+    },
+    {
+      "field": "submission",
+      "claim": "The directory listing needs 1 to 3 showcase images of 1600px x 1000px.",
+      "url": "https://linear.app/docs/integration-directory",
+      "quote": "Showcase images (1-3 max) 1600px x 1000px in .svg, .jpeg, or .png file format",
+      "id": "c39",
+      "label": "unverified",
+      "note": "The quote does not mention 1600, 1000."
+    },
+    {
+      "field": "contact",
+      "claim": "Linear's published address for integration directory inclusion questions is integrations@linear.app.",
+      "url": "https://linear.app/docs/integration-directory",
+      "quote": "reach out to [integrations@linear.app](mailto:integrations@linear.app) if you think it should be included",
+      "id": "c40",
+      "label": "sourced"
+    }
+  ],
+  "kind": "guide",
+  "actions": [
+    {
+      "id": "find-issues",
+      "name": "Find issues",
+      "verdict": "easy"
+    },
+    {
+      "id": "create-issues",
+      "name": "Create issues",
+      "verdict": "easy"
+    }
+  ],
+  "audience": "team"
+}

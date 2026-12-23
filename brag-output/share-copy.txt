@@ -1,0 +1,2 @@
+Your agent needs Slack. Is that an hour of work, or weeks of waiting?
+Pre-Auth reads the provider's own documents, checks every quote, and shows what your agent can do and where you have to step in.

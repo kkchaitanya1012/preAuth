@@ -1,0 +1,764 @@
+{
+  "summary": "You and your team can use Slack's MCP server with an internal app; other companies need a reviewed Marketplace app already on 10 active workspaces.",
+  "summaryClaimIds": [
+    "c16",
+    "c18",
+    "c21",
+    "c33"
+  ],
+  "accessType": "mcp_registered",
+  "readyRoute": {
+    "text": "Unconfirmed, from a third party: Composio offers a hosted Slack MCP server with managed auth, so you would not need your own Slack app credentials. Its page lists 167 tools and 9 triggers.",
+    "claimIds": [
+      "c39",
+      "c40"
+    ]
+  },
+  "ownApp": {
+    "text": "For your own workspace or Enterprise org, keep the app undistributed. It counts as internal and can use the MCP server. For other companies, you need a Marketplace listing: 10 or more active workspaces, a video demo, and a way for Slack to install the app itself. Preliminary review generally takes up to 10 business days, and functional review up to 10 weeks. Apps that only provide an MCP server, with no meaningful in-Slack functionality, are unsuitable.",
+    "claimIds": [
+      "c16",
+      "c18",
+      "c21",
+      "c24",
+      "c29",
+      "c31",
+      "c32",
+      "c33"
+    ]
+  },
+  "mcp": {
+    "url": {
+      "text": "https://mcp.slack.com/mcp",
+      "claimIds": [
+        "c41"
+      ]
+    },
+    "whoMayConnect": {
+      "text": "Only Marketplace apps and internal apps can use the Slack MCP server. Unlisted apps cannot. Workspace admins can approve and manage MCP client integrations.",
+      "claimIds": [
+        "c16",
+        "c35"
+      ]
+    },
+    "registration": {
+      "text": "Your MCP client must be backed by a registered Slack app and hardcode its app ID. OAuth uses the app's client_id and client_secret, and PKCE is available for desktop clients. User token endpoints are https://slack.com/oauth/v2_user/authorize and https://slack.com/api/oauth.v2.user.access. Clients cannot register themselves.",
+      "claimIds": [
+        "c10",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c42"
+      ]
+    },
+    "tools": {
+      "text": "Search messages and files, send messages, create and update canvases, upload files, manage lists and records, create to-dos, add reactions, and fetch user profiles. Rate limits apply per tool or action type. If the app has an IP allowlist, it applies to MCP requests too.",
+      "claimIds": [
+        "c1",
+        "c2",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c37",
+        "c38"
+      ]
+    },
+    "tokenLifetime": null,
+    "fallback": null
+  },
+  "actions": [
+    {
+      "name": "Search messages and files",
+      "detail": "Search with filters for date, user and content type.",
+      "claimIds": [
+        "c1"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "search-messages-and-files"
+    },
+    {
+      "name": "Send messages",
+      "detail": "Send to any type of conversation. Needs the chat:write scope on the user token.",
+      "claimIds": [
+        "c2",
+        "c3"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "send-messages"
+    },
+    {
+      "name": "Edit canvases",
+      "detail": "Create and update canvases, which are rich formatted documents.",
+      "claimIds": [
+        "c4"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "edit-canvases"
+    },
+    {
+      "name": "Fetch user profiles",
+      "detail": "Read profile information, including custom fields and statuses.",
+      "claimIds": [
+        "c9"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "fetch-user-profiles"
+    },
+    {
+      "name": "Upload files",
+      "detail": "Two-step upload. The file is not visible until the second step completes.",
+      "claimIds": [
+        "c5"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "upload-files"
+    },
+    {
+      "name": "Update lists",
+      "detail": "Create and update Slack lists, their columns and records.",
+      "claimIds": [
+        "c6"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "update-lists"
+    },
+    {
+      "name": "Create to-dos",
+      "detail": "Create free-text to-dos or to-dos from a Slack message.",
+      "claimIds": [
+        "c7"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "create-to-dos"
+    },
+    {
+      "name": "Add reactions",
+      "detail": "Add an emoji reaction to a message as the signed-in user.",
+      "claimIds": [
+        "c8"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "An undistributed app in your own workspace is internal, and internal apps can use the MCP server.",
+          "claimIds": [
+            "c16",
+            "c18"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "An app installed in your company's own workspace or org is internal, and internal apps can use the MCP server. Admins can approve and manage it.",
+          "claimIds": [
+            "c16",
+            "c18",
+            "c35"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Other companies need a Marketplace-listed app, which must pass review and already be on 10 or more active workspaces.",
+          "claimIds": [
+            "c16",
+            "c21",
+            "c33"
+          ]
+        }
+      },
+      "id": "add-reactions"
+    }
+  ],
+  "unsettled": [
+    {
+      "text": "The Marketplace thresholds differ. The review guide requires installs on 10 or more active workspaces. The guidelines call apps unsuitable if they have fewer than 10 active workspaces and fewer than 20 monthly active users.",
+      "claimIds": [
+        "c21",
+        "c23"
+      ]
+    },
+    {
+      "text": "Unlisted apps cannot use the MCP server, so the claims do not show how you would reach 10 workspaces with an app that depends on it.",
+      "claimIds": [
+        "c16",
+        "c21"
+      ]
+    },
+    {
+      "text": "The review guide says not to request search:read, listed among coded workflow scopes. The claims do not say which scope MCP search needs or whether it would pass review.",
+      "claimIds": [
+        "c1",
+        "c27"
+      ]
+    },
+    {
+      "text": "Review rejects broad data scopes without a clear use case. Whether your scopes would be accepted depends on what you build.",
+      "claimIds": [
+        "c26",
+        "c28"
+      ]
+    },
+    {
+      "text": "The claims do not cover what unlisted apps can do for other companies outside the MCP server, such as through the Web API.",
+      "claimIds": []
+    },
+    {
+      "text": "The claims give no token lifetime or rate limit numbers.",
+      "claimIds": [
+        "c37"
+      ]
+    },
+    {
+      "text": "It is unconfirmed how Composio's hosted route fits Slack's rule that only Marketplace and internal apps can use the MCP server, or whether it uses that server at all.",
+      "claimIds": [
+        "c16",
+        "c39"
+      ]
+    }
+  ],
+  "version": 2,
+  "slug": "slack.com",
+  "app": {
+    "name": "Slack",
+    "domain": "slack.com",
+    "tagline": "Team communication and collaboration in one place."
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-23",
+  "claims": [
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can search messages and files, filtered by date, user, and content type.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Messages and files — filter by date, user, and content type.",
+      "id": "c1",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can send messages to any type of conversation in Slack.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Send messages — send messages to any type of conversation in Slack.",
+      "id": "c2",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Sending a message through the Slack MCP server needs the chat:write scope on the user token.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Send message | [`chat:write`](https://docs.slack.dev/reference/scopes/chat.write) |",
+      "id": "c3",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can create and update canvases.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Create/update a canvas — create and share rich, formatted documents.",
+      "id": "c4",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can upload files in a two-step process, where the file is not visible until the second step completes.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "The file isn't visible until the second step completes.",
+      "id": "c5",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can create and update Slack lists and their records.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Update lists and records — update list metadata and columns, and add or update individual records (rows).",
+      "id": "c6",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can create free-text to-dos and to-dos from a Slack message.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Create a free-text to-do, or a to-do from a Slack message.",
+      "id": "c7",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can add emoji reactions to messages on behalf of the authenticated user.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Add reactions — adds an emoji reaction to a Slack message on behalf of the authenticated user.",
+      "id": "c8",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The Slack MCP server can access profile information, including custom profile fields and statuses.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Fetch user info — access complete user profile info, including custom profile fields and statuses.",
+      "id": "c9",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "MCP clients for Slack must be backed by a registered Slack app with a fixed app ID that they hardcode.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "MCP clients must be backed by a registered Slack app with a fixed app ID and hardcode that app ID.",
+      "id": "c10",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The Slack MCP server uses JSON-RPC 2.0 over Streamable HTTP, and does not support SSE-based connections or Dynamic Client Registration.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "We do not support SSE-based connections or Dynamic Client Registration at this time.",
+      "id": "c11",
+      "label": "unverified",
+      "note": "The quote does not mention 2.0."
+    },
+    {
+      "field": "mcp",
+      "claim": "Slack supports confidential OAuth for MCP clients, using the app's client_id and client_secret.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Slack supports confidential OAuth for MCP clients. You'll need to use your app's client_id and client_secret for Slack OAuth.",
+      "id": "c12",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The authorization endpoint for Slack user tokens is https://slack.com/oauth/v2_user/authorize.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Authorization endpoint for Slack user tokens: `https://slack.com/oauth/v2_user/authorize`",
+      "id": "c13",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "The token endpoint for Slack user tokens is https://slack.com/api/oauth.v2.user.access.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Token endpoint for Slack user tokens: `https://slack.com/api/oauth.v2.user.access`",
+      "id": "c14",
+      "label": "sourced"
+    },
+    {
+      "field": "mcp",
+      "claim": "PKCE support is available for desktop MCP clients.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Looking to use desktop clients? PKCE support is now available!",
+      "id": "c15",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Only Marketplace apps and internal apps can use the Slack MCP server; unlisted apps cannot.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Only [Marketplace apps and internal apps](https://docs.slack.dev/app-management/distribution#app-types) can use the Slack MCP server.",
+      "id": "c16",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Unlisted apps cannot use the Slack MCP server.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Unlisted apps can't.",
+      "id": "c17",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "requirements",
+      "claim": "An internal app is one installed in the workspace or Enterprise org where it was created, and an undistributed app is always internal.",
+      "url": "https://docs.slack.dev/app-management/distribution/",
+      "quote": "Internal apps** are installed in their own org, meaning the workspace or Enterprise org where you created them. An undistributed app is always internal",
+      "id": "c18",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Undistributed apps exist on a single workspace and can use the full range of app capabilities.",
+      "url": "https://docs.slack.dev/app-management/distribution/",
+      "quote": "Undistributed apps exist on a single workspace and can use the full range of app capabilities",
+      "id": "c19",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Installing an app on other workspaces means the developer must set up an OAuth 2.0 flow.",
+      "url": "https://docs.slack.dev/app-management/distribution/",
+      "quote": "Installing your app on other workspaces means that you",
+      "id": "c20",
+      "label": "unverified",
+      "note": "The quote does not mention 2.0."
+    },
+    {
+      "field": "requirements",
+      "claim": "To be listed in the Slack Marketplace, an app must be installed on 10 or more active workspaces.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "Your app has been installed on 10 or more active workspaces",
+      "id": "c21",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "An active workspace is one that has been used in the past 28 days.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "An active workspace is a workspace that has been used in the past 28 days.",
+      "id": "c22",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Apps installed on fewer than 10 active workspaces and with fewer than 20 monthly active users are listed among apps unsuitable for the Marketplace.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+      "quote": "are installed on less than 10 active workspaces and have less than 20 monthly active users.",
+      "id": "c23",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Apps that provide only an MCP server without meaningful in-Slack functionality are unsuitable for the Marketplace.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+      "quote": "provide only an MCP server without meaningful in-Slack functionality.",
+      "id": "c24",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Coded workflows are currently not eligible for listing in the Slack Marketplace.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "Coded workflows are currently not eligible for listing in the Slack Marketplace.",
+      "id": "c25",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "Marketplace review rejects apps requesting scopes that provide extensive access to workspace data without a clear use case that requires them.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+      "quote": "scopes that provide extensive access to workspace data without a clear use case that requires them",
+      "id": "c26",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The Marketplace review guide lists search:read among coded workflow scopes an app should not request.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "coded workflow scopes (e.g. `identity.*`, `workflow.steps:execute`, `read`, `post`, `client`, `admin.*`, `search:read`, `triggers:*`)",
+      "id": "c27",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "Marketplace review only covers scopes and functionality already available in the app; planned future features should not be submitted.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "Please do not submit your app with scopes for a feature that you plan to build at some point in future.",
+      "id": "c28",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "A short video demo is required for new Marketplace submissions and for updates that add functionality or scopes.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "A short video demo is required for new submissions and for updates that add functionality or scopes.",
+      "id": "c29",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Marketplace submissions are made from the Submit to the Slack Marketplace section of the app configuration page.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "Your app submission (and subsequent updates to your app) happens from the **Submit to the Slack Marketplace** section of your app's configuration page.",
+      "id": "c30",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Slack cannot access Slack workspaces, including test workspaces, so the developer must provide a way to install the app without test workspace credentials.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "We cannot access any Slack workspaces (even created for testing), so please make sure to provide us with a way to install the app ourselves",
+      "id": "c31",
+      "label": "sourced"
+    },
+    {
+      "field": "timing",
+      "claim": "The preliminary part of the Marketplace review generally takes up to 10 business days.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "Feedback from this part of the review generally takes up to 10 business days",
+      "id": "c32",
+      "label": "sourced"
+    },
+    {
+      "field": "timing",
+      "claim": "The functional Marketplace review generally takes up to 10 weeks for new submissions.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "generally takes up to 10 weeks for new submissions",
+      "id": "c33",
+      "label": "sourced"
+    },
+    {
+      "field": "timing",
+      "claim": "Once a Marketplace app is approved, the developer can publish it at a time of their choosing.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "quote": "Once approved, you can publish your app at the time of your choosing",
+      "id": "c34",
+      "label": "sourced"
+    },
+    {
+      "field": "user_experience",
+      "claim": "Workspace admins can approve and manage all MCP client integrations.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Workspace admins can approve and manage all MCP client integrations, keeping your Slack data safe.",
+      "id": "c35",
+      "label": "sourced"
+    },
+    {
+      "field": "user_experience",
+      "claim": "For Slackbot MCP servers, no server is available to users until an admin explicitly enables it through the standard app approval workflow.",
+      "url": "https://slack.com/blog/news/slackbot-mcp-security",
+      "quote": "No server is available to users until an admin explicitly enables it through the standard app approval workflow.",
+      "id": "c36",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "The Slack MCP server is subject to rate limits enforced per tool or action type.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "Like all Slack Web API methods, the Slack MCP server is subject to rate limits. Limits are enforced per tool or action type.",
+      "id": "c37",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Requests to the Slack MCP server are subject to the app's IP allowlist if one is configured.",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "quote": "requests to the Slack MCP server are subject to the same restrictions.",
+      "id": "c38",
+      "label": "sourced"
+    },
+    {
+      "field": "ready_route",
+      "claim": "Composio offers a hosted Slack MCP server with managed auth, so the developer does not need their own Slack app credentials.",
+      "url": "https://composio.dev/toolkits/slack",
+      "quote": "Hosted Slack MCP for Claude, Cursor, and ChatGPT.",
+      "id": "c39",
+      "label": "unverified",
+      "note": "Third-party source."
+    },
+    {
+      "field": "ready_route",
+      "claim": "Composio's Slack page lists 167 tools and 9 triggers under managed auth.",
+      "url": "https://composio.dev/toolkits/slack",
+      "quote": "167 Tools9 TriggersManaged auth",
+      "id": "c40",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "claim": "The Slack MCP server is at https://mcp.slack.com/mcp. We called it without signing in and it asked for sign-in.",
+      "url": "https://mcp.slack.com/.well-known/oauth-protected-resource",
+      "quote": "\"resource\":\"https:\\/\\/mcp.slack.com\"",
+      "id": "c41",
+      "label": "tested",
+      "field": "mcp"
+    },
+    {
+      "claim": "Clients cannot register themselves with Slack's MCP server: its published sign-in details name no registration endpoint.",
+      "url": "https://mcp.slack.com/.well-known/oauth-authorization-server",
+      "quote": "\"token_endpoint_auth_methods_supported\":[\"client_secret_post\"]",
+      "id": "c42",
+      "label": "tested",
+      "field": "mcp"
+    }
+  ],
+  "kind": "overview"
+}

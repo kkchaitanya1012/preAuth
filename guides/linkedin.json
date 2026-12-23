@@ -1,0 +1,569 @@
+{
+  "summary": "Posting, Page data and analytics need LinkedIn's approval and a registered company; the claims don't say whether member sign-in needs review.",
+  "summaryClaimIds": [
+    "c13",
+    "c18",
+    "c6",
+    "c9"
+  ],
+  "accessType": "console",
+  "readyRoute": null,
+  "ownApp": {
+    "text": "Create a developer application in the LinkedIn Developer Portal. For sign-in, request the OpenID Connect product on the Products tab. For Community Management, you need a registered legal organization with a commercial use case, a verified business email, verification by a Page super admin, and your legal name, address, website and privacy policy. You start on Development tier (500 calls per app and 100 per member per 24 hours). Standard tier needs another form, a screen recording and test credentials.",
+    "claimIds": [
+      "c8",
+      "c9",
+      "c13",
+      "c15",
+      "c16",
+      "c17",
+      "c19",
+      "c20",
+      "c21",
+      "c25",
+      "c26"
+    ]
+  },
+  "mcp": null,
+  "actions": [
+    {
+      "name": "Post and comment",
+      "detail": "Post, comment and like posts on a member's behalf (w_member_social).",
+      "claimIds": [
+        "c1"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "team": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        }
+      },
+      "id": "post-and-comment"
+    },
+    {
+      "name": "Read Page posts",
+      "detail": "Retrieve a Page's posts with comments, likes and other engagement data (r_organization_social).",
+      "claimIds": [
+        "c2"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "team": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        }
+      },
+      "id": "read-page-posts"
+    },
+    {
+      "name": "View post analytics",
+      "detail": "Retrieve impressions, reactions, comments and shares for a member's posts (r_member_postAnalytics).",
+      "claimIds": [
+        "c3"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "team": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        }
+      },
+      "id": "view-post-analytics"
+    },
+    {
+      "name": "Manage Pages",
+      "detail": "Manage settings and get reporting data for Pages where the member is an administrator (rw_organization_admin).",
+      "claimIds": [
+        "c5"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "team": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        }
+      },
+      "id": "manage-pages"
+    },
+    {
+      "name": "Read basic profile",
+      "detail": "Get a member's name, photo, headline and public profile URL (r_basicprofile).",
+      "claimIds": [
+        "c4"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "team": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "Needs Community Management API approval, open only to registered legal organizations for commercial use.",
+          "claimIds": [
+            "c13",
+            "c18",
+            "c28"
+          ]
+        }
+      },
+      "id": "read-basic-profile"
+    },
+    {
+      "name": "Sign in members",
+      "detail": "Sign members in with OpenID Connect using the openid, profile and email scopes. It does not verify identity.",
+      "claimIds": [
+        "c6",
+        "c9",
+        "c10"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "unknown",
+          "why": "The product is requested in the Developer Portal, but the claims don't say whether the request is reviewed.",
+          "claimIds": [
+            "c9"
+          ]
+        },
+        "team": {
+          "verdict": "unknown",
+          "why": "The product is requested in the Developer Portal, but the claims don't say whether the request is reviewed.",
+          "claimIds": [
+            "c9"
+          ]
+        },
+        "customers": {
+          "verdict": "unknown",
+          "why": "The product is requested in the Developer Portal, but the claims don't say whether the request is reviewed.",
+          "claimIds": [
+            "c9"
+          ]
+        }
+      },
+      "id": "sign-in-members"
+    }
+  ],
+  "unsettled": [
+    {
+      "text": "Whether the Sign In with LinkedIn product request is approved automatically or reviewed, and whether outside users can connect without further steps.",
+      "claimIds": [
+        "c9"
+      ]
+    },
+    {
+      "text": "Whether posting or basic profile access is available through a self-serve product instead of Community Management approval.",
+      "claimIds": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "text": "How long Community Management review takes. The no fixed timeline statement covers restricted APIs only.",
+      "claimIds": [
+        "c31"
+      ]
+    },
+    {
+      "text": "Sign-in daily limits are unconfirmed: possibly 500 requests per member and 100,000 per application.",
+      "claimIds": [
+        "c11",
+        "c12"
+      ]
+    },
+    {
+      "text": "Unconfirmed: you may need to create a LinkedIn Page before creating the developer app.",
+      "claimIds": [
+        "c7"
+      ]
+    },
+    {
+      "text": "Whether Development tier can be used for ongoing internal use. It is described as for building and testing, with integration due within twelve months.",
+      "claimIds": [
+        "c22",
+        "c23"
+      ]
+    }
+  ],
+  "version": 2,
+  "slug": "linkedin.com",
+  "app": {
+    "name": "LinkedIn",
+    "domain": "linkedin.com",
+    "tagline": "Online platform that connects the world's professionals."
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-23",
+  "claims": [
+    {
+      "field": "capability",
+      "claim": "Member permission w_member_social lets an app post, comment, and like posts on the member's behalf (Advertising and Community Management APIs).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "`w_member_social` | Post, comment, and like posts on your behalf.",
+      "id": "c1",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Member permission r_organization_social lets an app retrieve a Page's posts with engagement data, including comments and likes.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "`r_organization_social` | Retrieve your organization posts, including any comments, likes, and other engagement data with AUTHOR injection.",
+      "id": "c2",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Member permission r_member_postAnalytics lets an app retrieve analytics for the member's posts, such as impressions, reactions, comments, and shares.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "`r_member_postAnalytics` | Retrieve analytics for your posts, including impressions, reactions, comments, and shares.",
+      "id": "c3",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Member permission r_basicprofile gives an app the member's basic profile, including name, photo, headline and public profile URL.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "`r_basicprofile` | Use your basic profile including your name, photo, headline, and public profile URL.",
+      "id": "c4",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Member permission rw_organization_admin lets an app manage Page settings and retrieve reporting data for Pages where the member is an administrator.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "`rw_organization_admin` | Manage organizations pages and retrieve reporting data.",
+      "id": "c5",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The openid scope lets an app sign members in with OpenID Connect, alongside the profile and email scopes.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+      "quote": "openid | Required to indicate the application wants to use OIDC to authenticate the member.",
+      "id": "c6",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "Before creating the developer app, the developer should create a LinkedIn Page.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start?view=li-lms-2026-10",
+      "quote": "Create a [LinkedIn Page](https://www.linkedin.com/help/linkedin/answer/a543852).",
+      "id": "c7",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "registration",
+      "claim": "A client is registered by creating a developer application in the LinkedIn Developer Portal.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start?view=li-lms-2026-10",
+      "quote": "Create a [developer application](https://www.linkedin.com/developers/apps/new) in the Developer Portal.",
+      "id": "c8",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "The Sign In with LinkedIn using OpenID Connect product is requested from the app's Products tab in the Developer Portal.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+      "quote": "navigate to the Products tab, and request the Sign in with LinkedIn using OpenID Connect product.",
+      "id": "c9",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Sign In with LinkedIn using OpenID Connect does not verify user identities and should not be marketed as such.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+      "quote": "Keep in mind Sign In with LinkedIn using OpenID Connect does not verify user identities and should not be marketed as such.",
+      "id": "c10",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "The Sign In with LinkedIn OpenID Connect daily request limit is 500 requests per member.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+      "quote": "Member | 500 Requests",
+      "id": "c11",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "limits",
+      "claim": "The Sign In with LinkedIn OpenID Connect daily request limit for the application is 100,000 requests.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+      "quote": "Application | 100,000 Requests",
+      "id": "c12",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "requirements",
+      "claim": "Community Management APIs are only available to registered legal organizations for commercial use cases.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "At this time, our Community Management APIs are only available to registered legal organizations for commercial use cases only.",
+      "id": "c13",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Personal email addresses will not pass LinkedIn's vetting for Community Management API access.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "Personal email addresses won't pass the vetting process.",
+      "id": "c14",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "The developer must verify a business email address, and the email must be verified before the access request can pass.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "Your business email address will have to be verified.",
+      "id": "c15",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "A super admin of the LinkedIn Page associated with the organization must verify the application.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "Ensure a super admin of the LinkedIn Page associated with your organization has",
+      "id": "c16",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Access requests must include the organization's legal name, registered address, website and privacy policy.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "Be prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy.",
+      "id": "c17",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "The Development tier access request is reviewed for approved use case, a verified business email, a verified organization and website, and verification by the associated Page.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "your access request form will be reviewed by LinkedIn for the following:",
+      "id": "c18",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Development tier is the default tier provisioned for a new Community Management API application.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "This is the default tier provisioned.",
+      "id": "c19",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Community Management Development tier allows 500 API calls for an app per 24 hours.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "**500** API calls for an app for **24** hrs",
+      "id": "c20",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Community Management Development tier allows 100 API calls per member of an app per 24 hours.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "**100** API calls per member of an App for **24** hrs",
+      "id": "c21",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Community Management Development tier must complete integration and testing within twelve months of receiving API access.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "You must complete your integration and testing within twelve months of receiving the API access.",
+      "id": "c22",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Community Management Development tier is designed to build and test integrations with API call restrictions.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "Development tier is designed to build and test integrations with API call restrictions.",
+      "id": "c23",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Community Management Standard tier is designed for live production with no restrictions.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "Standard tier is designed for live production with no restrictions.",
+      "id": "c24",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Upgrading to Community Management Standard tier requires a Standard tier access form and a screen recording of the app.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "you'll be required to complete this access request form and submit a screen recording of your app.",
+      "id": "c25",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Upgrading to Community Management Standard tier also requires sharing test credentials for the app.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start?view=li-lms-2026-10",
+      "quote": "you need to complete a Standard tier access form, submit a screen recording of your app, and share test credentials for your app.",
+      "id": "c26",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "The Standard tier application and access form are reviewed for approved use case, valid privacy policy, and compliance with LinkedIn terms and data storage requirements.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-10",
+      "quote": "Your application and access request form will be reviewed for the following:",
+      "id": "c27",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "Once API access is approved, the corresponding permissions (scopes) are automatically granted to the application.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "Once your API access is approved, the corresponding permissions are automatically granted to your application.",
+      "id": "c28",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The rw_organization_admin permission is restricted to organizations where the member has the ADMINISTRATOR role.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "Restricted to organizations in which the authenticated member has the following role: `ADMINISTRATOR`.",
+      "id": "c29",
+      "label": "unverified",
+      "note": "The quote does not mention rw_organization_admin."
+    },
+    {
+      "field": "scopes",
+      "claim": "Audience Insights and Media Planning APIs are restricted to developers who meet additional qualification criteria evaluated by LinkedIn.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "Access to **Audience Insights** and **Media Planning** APIs is restricted to developers who meet additional qualification criteria evaluated by LinkedIn.",
+      "id": "c30",
+      "label": "sourced"
+    },
+    {
+      "field": "timing",
+      "claim": "Restricted APIs are evaluated case by case with no fixed timeline.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "Restricted APIs are evaluated on a case-by-case basis with no fixed timeline",
+      "id": "c31",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "The Company Intelligence API is not accepting new applications.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "We are not currently accepting new applications for the Company Intelligence API.",
+      "id": "c32",
+      "label": "sourced"
+    },
+    {
+      "field": "contact",
+      "claim": "LinkedIn's published contact for restricted-API status is the Developer Support portal.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-10",
+      "quote": "contact [Developer Support](https://www.linkedin.com/help/linkedin/ask/dsapi) for status updates.",
+      "id": "c33",
+      "label": "sourced"
+    }
+  ],
+  "kind": "overview"
+}

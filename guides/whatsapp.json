@@ -1,0 +1,510 @@
+{
+  "summary": "For your own business you need no App Review; an app that other businesses use needs Advanced access through App Review.",
+  "summaryClaimIds": [
+    "c16",
+    "c17"
+  ],
+  "accessType": "mcp_auto",
+  "readyRoute": {
+    "text": "Meta's WhatsApp Business Tools MCP needs no client ID or Meta app of your own in supported clients. It is in beta and rolling out gradually. Composio also lists a WhatsApp toolkit with managed OAuth, which is unconfirmed.",
+    "claimIds": [
+      "c10",
+      "c11",
+      "c23",
+      "c24",
+      "c28"
+    ]
+  },
+  "ownApp": {
+    "text": "Your own business app gets Standard Access automatically, and using the API only for your own business needs no App Review. If other businesses will use the app, request Advanced access through App Review, with a written explanation and a screen recording for each permission. Meta states the average turnaround is about 24 hours.",
+    "claimIds": [
+      "c16",
+      "c17",
+      "c18",
+      "c20",
+      "c21"
+    ]
+  },
+  "mcp": {
+    "url": {
+      "text": "https://mcp.facebook.com/whatsapp_business_tools",
+      "claimIds": [
+        "c13"
+      ]
+    },
+    "whoMayConnect": {
+      "text": "Supported clients are Claude Code, Claude Desktop, ChatGPT, Codex CLI, Codex app and Muse Code. Most tools need MANAGE-role admin access to the business and admin access on a WhatsApp-enabled app. Rollout is gradual, so your account may not have it yet.",
+      "claimIds": [
+        "c12",
+        "c14",
+        "c24"
+      ]
+    },
+    "registration": {
+      "text": "No client ID is required. The server recognizes supported clients through OAuth dynamic client registration, so you do not create a Meta app or App ID for the connection.",
+      "claimIds": [
+        "c10",
+        "c11"
+      ]
+    },
+    "tools": {
+      "text": "Tools use the whatsapp_biz_ prefix. They discover businesses and accounts, onboard and register phone numbers, manage templates, configure webhooks and send messages.",
+      "claimIds": [
+        "c1",
+        "c2"
+      ]
+    },
+    "tokenLifetime": null,
+    "fallback": null
+  },
+  "actions": [
+    {
+      "name": "Send messages",
+      "detail": "Send free-form text inside the 24-hour customer service window, or an approved template from a registered number.",
+      "claimIds": [
+        "c3",
+        "c8"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "An app that other businesses use must get Advanced access through App Review.",
+          "claimIds": [
+            "c17"
+          ]
+        }
+      },
+      "id": "send-messages"
+    },
+    {
+      "name": "Manage message templates",
+      "detail": "Create, update and delete message templates.",
+      "claimIds": [
+        "c4",
+        "c7"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "An app that other businesses use must get Advanced access through App Review.",
+          "claimIds": [
+            "c17"
+          ]
+        }
+      },
+      "id": "manage-message-templates"
+    },
+    {
+      "name": "Register phone numbers",
+      "detail": "Onboard and register business phone numbers. Registering under your own app requires an admin to accept the Cloud API Terms of Service.",
+      "claimIds": [
+        "c1",
+        "c8",
+        "c15"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "An app that other businesses use must get Advanced access through App Review.",
+          "claimIds": [
+            "c17"
+          ]
+        }
+      },
+      "id": "register-phone-numbers"
+    },
+    {
+      "name": "Configure webhooks",
+      "detail": "Set the callback URL and verify token and subscribe to allowed fields. Requires accepted Cloud API Terms of Service to subscribe an app.",
+      "claimIds": [
+        "c5",
+        "c7",
+        "c15"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "An app that other businesses use must get Advanced access through App Review.",
+          "claimIds": [
+            "c17"
+          ]
+        }
+      },
+      "id": "configure-webhooks"
+    },
+    {
+      "name": "Discover business accounts",
+      "detail": "Find the businesses and WhatsApp accounts you administer and selected during consent.",
+      "claimIds": [
+        "c1",
+        "c6"
+      ],
+      "verdicts": {
+        "me": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "team": {
+          "verdict": "easy",
+          "why": "Using the API for your own business needs no Advanced access or App Review.",
+          "claimIds": [
+            "c16"
+          ]
+        },
+        "customers": {
+          "verdict": "review",
+          "why": "An app that other businesses use must get Advanced access through App Review.",
+          "claimIds": [
+            "c17"
+          ]
+        }
+      },
+      "id": "discover-business-accounts"
+    }
+  ],
+  "unsettled": [
+    {
+      "text": "Whether your account has the MCP server yet. It is rolling out gradually, and its tools may change while in beta.",
+      "claimIds": [
+        "c23",
+        "c24"
+      ]
+    },
+    {
+      "text": "Whether outside businesses can use the MCP server through your own product. The listed supported clients are third-party AI tools, and the App Review rules describe your own app using the API.",
+      "claimIds": [
+        "c12",
+        "c17"
+      ]
+    },
+    {
+      "text": "No claim covers reading incoming messages or message history through the MCP tools. Webhooks can be configured, but you would need your own endpoint to receive events.",
+      "claimIds": [
+        "c5"
+      ]
+    },
+    {
+      "text": "Token lifetime for the MCP connection is not stated.",
+      "claimIds": []
+    },
+    {
+      "text": "Actual rate limit numbers are not given. Limits apply per user per tool.",
+      "claimIds": [
+        "c22"
+      ]
+    },
+    {
+      "text": "Unconfirmed: a third-party source says Composio's toolkit supports only WhatsApp Business accounts, not personal ones. No claim shows any route for personal accounts.",
+      "claimIds": [
+        "c29"
+      ]
+    }
+  ],
+  "version": 2,
+  "slug": "whatsapp.com",
+  "app": {
+    "name": "WhatsApp",
+    "domain": "whatsapp.com",
+    "tagline": "Free messaging and voice/video calling app from Meta."
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-23",
+  "claims": [
+    {
+      "field": "capability",
+      "claim": "The WhatsApp Business Tools MCP lets an agent discover the businesses and WhatsApp accounts the user administers, onboard and register phone numbers, manage message templates, configure webhooks, and send messages.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "It enables an agent to discover the businesses and WhatsApp accounts you administer, onboard and register phone numbers, create and manage message templates, configure webhooks, and send messages",
+      "id": "c1",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The MCP's tools all use the whatsapp_biz_ name prefix.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "The WhatsApp Business Tools MCP exposes tools namespaced with the `whatsapp_biz_` prefix.",
+      "id": "c2",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "The send-message tool sends free-form text only inside the 24-hour customer service window, or an approved template message from a registered number.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "**`whatsapp_biz_send_message`** — Send a free-form text (only delivered inside the 24-hour customer service window)",
+      "id": "c3",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Template tools can create, update, and delete message templates.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "**`whatsapp_biz_create_template`** / **`whatsapp_biz_update_template`** / **`whatsapp_biz_delete_template`** — Create, update, and delete message templates.",
+      "id": "c4",
+      "label": "sourced"
+    },
+    {
+      "field": "capability",
+      "claim": "Webhook tool sets the callback URL and verify token for the WhatsApp topic and subscribes allowed fields.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "**`whatsapp_biz_configure_webhooks`** — Set the callback URL and verify token for the WhatsApp topic and subscribe the allowed fields.",
+      "id": "c5",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The business_management scope lets the app discover and act on the businesses the user administers that were selected during consent.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "`business_management` | Discover and act on the businesses you administer that you selected during consent.",
+      "id": "c6",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The whatsapp_business_management permission lets an app read and/or manage WhatsApp business assets, including WhatsApp accounts, business phone numbers, message templates, and webhook subscriptions.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "The **whatsapp_business_management** permission allows your app to read and/or manage WhatsApp business assets you own",
+      "id": "c7",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "The whatsapp_business_messaging permission lets an app send WhatsApp messages and register phone numbers with Meta.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "The **whatsapp_business_messaging** permission allows an app to send WhatsApp messages",
+      "id": "c8",
+      "label": "sourced"
+    },
+    {
+      "field": "scopes",
+      "claim": "An app that manages WhatsApp accounts or Messaging accounts not owned by its own business must have Advanced access, otherwise API calls return error code 200.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "If your app uses this permission to access WhatsApp accounts or Messaging accounts not owned by your business, you must have **Advanced access**. Without it, API calls return error code `200`.",
+      "id": "c9",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "The MCP server does not require a client ID; the client uses automatic registration and the user does not create or configure a Meta app.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "Not required. The server recognizes supported clients automatically.",
+      "id": "c10",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "Automatic registration uses OAuth dynamic client registration; the server recognizes the client during OAuth setup and returns its registered OAuth app identity, so no Meta app or App ID is needed.",
+      "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+      "quote": "Automatic registration uses OAuth dynamic client registration. The server recognizes the client during OAuth setup and returns its registered OAuth app identity.",
+      "id": "c11",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "Supported clients for the WhatsApp Business Tools MCP are Claude Code, Claude Desktop, ChatGPT, Codex CLI, Codex app, and Muse Code.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "Claude Code, Claude Desktop, ChatGPT, Codex CLI, Codex app, Muse Code",
+      "id": "c12",
+      "label": "sourced"
+    },
+    {
+      "field": "registration",
+      "claim": "The MCP endpoint URL is https://mcp.facebook.com/whatsapp_business_tools.",
+      "url": "https://developers.facebook.com/documentation/mcp",
+      "quote": "WhatsApp Business Tools MCP: `https://mcp.facebook.com/whatsapp_business_tools`",
+      "id": "c13",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Before most tools work, the user needs MANAGE-role admin access to the business, and admin access on a WhatsApp-enabled app, not only on the business.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "You must have admin access on the app, not only on the business.",
+      "id": "c14",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Registering a phone number under your own app, subscribing an app to webhooks, and publishing an app are blocked until an admin accepts the WhatsApp Business Cloud API Terms of Service.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "Registering a phone number under your own app, subscribing an app to webhooks, and publishing an app are blocked until an admin accepts them.",
+      "id": "c15",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "Business apps are automatically approved for Standard Access; a developer using the API only for their own business does not need Advanced access or app review.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "**This means that if you are using the API for yourself as a Direct Developer, you do not need Advanced access or app review.**",
+      "id": "c16",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "A business app that other businesses will use must request Advanced access for any permissions it needs, by submitting the app to App Review.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "**If you are building an app that other businesses will be using, you must request Advanced access for any permissions your app needs.**",
+      "id": "c17",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "App Review requires a written explanation and a screen recording for each permission; screenshots are not accepted.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "Both written descriptions and screen recordings are required for each permission.",
+      "id": "c18",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Submissions left in draft mode are not reviewed and must be submitted.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "Submissions in draft mode will not be reviewed",
+      "id": "c19",
+      "label": "sourced"
+    },
+    {
+      "field": "submission",
+      "claim": "Each permission needs its own video clip; a single video showing several permissions may be rejected.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "Do not submit a video that includes multiple permissions supporting different use cases.",
+      "id": "c20",
+      "label": "sourced"
+    },
+    {
+      "field": "timing",
+      "claim": "Meta states the average App Review turnaround is about 24 hours.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+      "quote": "The average turnaround time for App Review is about 24 hours.",
+      "id": "c21",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Requests to the MCP are rate limited per user per tool; exceeding the limit returns a rate-limit error to retry after a short wait.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "Requests are rate limited per user per tool to protect the platform.",
+      "id": "c22",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "The MCP server is in beta and its interface and tool set may change.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "The interface and tool set of the WhatsApp Business Tools MCP server are in beta and may change.",
+      "id": "c23",
+      "label": "sourced"
+    },
+    {
+      "field": "user_experience",
+      "claim": "The server is rolling out gradually, so it may not be available to the user's account even after the client connects.",
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "quote": "The server is rolling out gradually, so it may not be available to your account yet, even after your client connects.",
+      "id": "c24",
+      "label": "sourced"
+    },
+    {
+      "field": "contact",
+      "claim": "Meta publishes a developer support page for WhatsApp Business Platform developers at developers.facebook.com/support.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support",
+      "quote": "[Meta developer support](https://developers.facebook.com/support/)",
+      "id": "c25",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "contact",
+      "claim": "Meta says it aims to give an initial response to enterprise Direct Support tickets within 24 hours on business days.",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support",
+      "quote": "We do our best to provide an initial response to your ticket within 24 hours on business days.",
+      "id": "c26",
+      "label": "sourced"
+    },
+    {
+      "field": "limits",
+      "claim": "Business-initiated free-form messages only deliver inside the 24-hour customer service window; outside it, a template is needed (per Composio's WhatsApp toolkit FAQ).",
+      "url": "https://docs.composio.dev/toolkits/whatsapp",
+      "quote": "Recipients only receive messages within 24 hours of their last message to you.",
+      "id": "c27",
+      "label": "unverified",
+      "note": "Third-party source."
+    },
+    {
+      "field": "ready_route",
+      "claim": "Composio offers a WhatsApp toolkit for the WhatsApp Business API with Composio-managed OAuth available.",
+      "url": "https://docs.composio.dev/toolkits/whatsapp",
+      "quote": "Composio-managed OAuth available",
+      "id": "c28",
+      "label": "unverified",
+      "note": "The quote is too short to support this."
+    },
+    {
+      "field": "ready_route",
+      "claim": "The Composio WhatsApp toolkit supports only WhatsApp Business accounts, not personal WhatsApp accounts.",
+      "url": "https://docs.composio.dev/toolkits/whatsapp",
+      "quote": "Only supports WhatsApp Business accounts, not WhatsApp Personal accounts.",
+      "id": "c29",
+      "label": "unverified",
+      "note": "Third-party source."
+    }
+  ],
+  "kind": "overview"
+}

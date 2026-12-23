@@ -1,0 +1,560 @@
+{
+  "version": 2,
+  "kind": "guide",
+  "slug": "swiggy.com_order-food_customers",
+  "app": {
+    "name": "Swiggy",
+    "domain": "swiggy.com",
+    "tagline": "Food delivery, groceries, dining and events in India"
+  },
+  "audience": "customers",
+  "reviewed": false,
+  "checkedAt": "2026-12-23",
+  "verdict": "review",
+  "verdictSentence": "You can build on localhost today, but Swiggy must approve your app before customers can connect.",
+  "verdictClaimIds": [
+    "c1",
+    "c2"
+  ],
+  "accessType": "mcp_auto",
+  "readyRoute": null,
+  "ownApp": {
+    "text": "No. MCP clients register themselves, so there is no console app to create. You still need your redirect address allowlisted.",
+    "claimIds": [
+      "c3",
+      "c5"
+    ]
+  },
+  "mcp": {
+    "url": {
+      "text": "https://mcp.swiggy.com/food for food orders. Other services have their own servers.",
+      "claimIds": [
+        "c32"
+      ]
+    },
+    "whoMayConnect": {
+      "text": "Anyone on localhost. For live use, approved developers and companies.",
+      "claimIds": [
+        "c1",
+        "c2",
+        "c25"
+      ]
+    },
+    "registration": {
+      "text": "Automatic, through Dynamic Client Registration",
+      "claimIds": [
+        "c3"
+      ]
+    },
+    "tools": {
+      "text": "62 tools across the four servers",
+      "claimIds": [
+        "c10"
+      ]
+    },
+    "tokenLifetime": {
+      "text": "Access tokens last 5 days and can be refreshed.",
+      "claimIds": [
+        "c11"
+      ]
+    },
+    "fallback": null
+  },
+  "gates": {
+    "build": {
+      "summary": "Works on localhost with no approval.",
+      "handsOn": null,
+      "waiting": "None",
+      "claimIds": [
+        "c2"
+      ]
+    },
+    "share": {
+      "summary": "Swiggy reviews your application, then staging must stay clean before production opens.",
+      "handsOn": null,
+      "waiting": "Review time not published, then 48 hours",
+      "claimIds": [
+        "c1",
+        "c15"
+      ]
+    },
+    "scale": {
+      "summary": "Request caps apply but are not published. Ask before a launch.",
+      "handsOn": null,
+      "waiting": null,
+      "claimIds": [
+        "c17"
+      ]
+    }
+  },
+  "before": [
+    {
+      "text": "Customers in India. Swiggy does not serve other countries.",
+      "claimIds": [
+        "c20"
+      ]
+    },
+    {
+      "text": "A real use case with real users, not a demo",
+      "claimIds": [
+        "c26"
+      ]
+    },
+    {
+      "text": "An HTTPS redirect address for production",
+      "claimIds": [
+        "c4"
+      ]
+    },
+    {
+      "text": "A security contact",
+      "claimIds": [
+        "c27"
+      ]
+    },
+    {
+      "text": "A short video of the flow working on localhost",
+      "claimIds": [
+        "c14"
+      ]
+    }
+  ],
+  "scopes": [
+    {
+      "name": "mcp:tools",
+      "review": "unknown",
+      "text": "Access follows the signed-in user. There is no read-only version.",
+      "claimIds": [
+        "c7",
+        "c8"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check allowed use",
+      "detail": "Confirm your product serves customers in India and shows the Swiggy brand. Layers that hide the brand are refused.",
+      "owner": "agent",
+      "kind": "research",
+      "gate": "build",
+      "claimIds": [
+        "c20",
+        "c21"
+      ],
+      "effort": "minutes",
+      "needs": []
+    },
+    {
+      "title": "Register the client",
+      "detail": "Your MCP client calls the registration endpoint itself. Nothing to apply for.",
+      "owner": "agent",
+      "kind": "configure",
+      "gate": "build",
+      "claimIds": [
+        "c3"
+      ],
+      "effort": "minutes",
+      "needs": []
+    },
+    {
+      "title": "Build sign-in on localhost",
+      "detail": "Connect through OAuth with PKCE and use a localhost redirect address. Show items and total before any order is placed.",
+      "owner": "draft",
+      "kind": "build",
+      "gate": "build",
+      "claimIds": [
+        "c2",
+        "c4",
+        "c22"
+      ],
+      "effort": "days",
+      "needs": []
+    },
+    {
+      "title": "Enter your phone and OTP",
+      "detail": "Sign in to a real Swiggy account in the browser. Only the account holder can receive the code.",
+      "owner": "you",
+      "kind": "otp",
+      "gate": "build",
+      "claimIds": [
+        "c6"
+      ],
+      "effort": "minutes",
+      "needs": []
+    },
+    {
+      "title": "Record the working flow",
+      "detail": "Capture the whole flow on localhost and get a link Swiggy can play.",
+      "owner": "you",
+      "kind": "other",
+      "gate": "share",
+      "claimIds": [
+        "c14"
+      ],
+      "effort": "hours",
+      "needs": [
+        "video"
+      ]
+    },
+    {
+      "title": "Draft the application",
+      "detail": "Prepare the use case, architecture, redirect addresses, security contact and data handling answers.",
+      "owner": "draft",
+      "kind": "write",
+      "gate": "share",
+      "claimIds": [
+        "c12",
+        "c27"
+      ],
+      "effort": "hours",
+      "needs": []
+    },
+    {
+      "title": "Accept terms and apply",
+      "detail": "Acknowledge the Swiggy MCP terms and send the application yourself.",
+      "owner": "you",
+      "kind": "submission",
+      "gate": "share",
+      "claimIds": [
+        "c13",
+        "c1"
+      ],
+      "effort": "minutes",
+      "needs": [
+        "manual_review"
+      ]
+    },
+    {
+      "title": "Pass the staging check",
+      "detail": "Once your redirect address is allowlisted, keep staging clean for 48 hours. Production opens after that.",
+      "owner": "draft",
+      "kind": "test",
+      "gate": "share",
+      "claimIds": [
+        "c28",
+        "c15"
+      ],
+      "effort": "days",
+      "needs": []
+    },
+    {
+      "title": "Ramp up traffic",
+      "detail": "Raise traffic in stages over at least 24 hours, and ask Swiggy about request caps before a launch.",
+      "owner": "draft",
+      "kind": "test",
+      "gate": "scale",
+      "claimIds": [
+        "c29",
+        "c17"
+      ],
+      "effort": "days",
+      "needs": []
+    }
+  ],
+  "usersSee": {
+    "text": "A Swiggy page in the browser that asks for a phone number and a one-time code.",
+    "claimIds": [
+      "c6"
+    ]
+  },
+  "blocked": null,
+  "unsettled": [
+    {
+      "text": "How long a standard developer application takes. Swiggy gives four weeks or more, but only for platform operators and enterprises.",
+      "claimIds": [
+        "c16"
+      ]
+    },
+    {
+      "text": "Whether a sandbox exists. One page says you work directly on production. Another describes a staging server with seeded data.",
+      "claimIds": [
+        "c18",
+        "c19"
+      ]
+    },
+    {
+      "text": "Whether production clients get issued credentials. One page says they do after approval. Another says no client identity is needed.",
+      "claimIds": [
+        "c24",
+        "c3"
+      ]
+    },
+    {
+      "text": "The request caps. Swiggy does not publish them. Its published contact is builders@swiggy.in.",
+      "claimIds": [
+        "c17",
+        "c23"
+      ]
+    },
+    {
+      "text": "Whether Composio offers a managed Swiggy app. We have not checked.",
+      "claimIds": []
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "field": "requirements",
+      "claim": "Production access is by invitation and every application is reviewed.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "Swiggy MCP is invite-based in v1. We review every application.",
+      "label": "sourced"
+    },
+    {
+      "id": "c2",
+      "field": "limits",
+      "claim": "You can build on localhost without approval or cost.",
+      "url": "https://mcp.swiggy.com/builders/developers/",
+      "quote": "prototype on localhost with no approval and no cost",
+      "label": "sourced"
+    },
+    {
+      "id": "c3",
+      "field": "registration",
+      "claim": "Clients register themselves through Dynamic Client Registration.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/authenticate/",
+      "quote": "You don't need to apply for or manage a client identity.",
+      "label": "sourced"
+    },
+    {
+      "id": "c4",
+      "field": "registration",
+      "claim": "Redirect addresses need HTTPS, except localhost during development.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/authenticate/",
+      "quote": "HTTPS required (except http://localhost for local development)",
+      "label": "sourced"
+    },
+    {
+      "id": "c5",
+      "field": "registration",
+      "claim": "Redirect addresses must match the allowlist exactly.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/authenticate/",
+      "quote": "Exact-match allowlist - no wildcards",
+      "label": "sourced"
+    },
+    {
+      "id": "c6",
+      "field": "user_experience",
+      "claim": "Your users sign in with a phone number and a one-time code in the browser.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/authenticate/",
+      "quote": "to collect phone + OTP in the browser",
+      "label": "sourced"
+    },
+    {
+      "id": "c7",
+      "field": "scopes",
+      "claim": "The scopes are mcp:tools, mcp:resources and mcp:prompts, and access follows the signed-in user.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "v1 scopes (mcp:tools, mcp:resources, mcp:prompts) apply uniformly; access is scoped at the user level.",
+      "label": "sourced"
+    },
+    {
+      "id": "c8",
+      "field": "scopes",
+      "claim": "Scopes are not split into read and write.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/authenticate/",
+      "quote": "The v1 scope model is server-level, not read/write-split.",
+      "label": "sourced"
+    },
+    {
+      "id": "c9",
+      "field": "mcp",
+      "claim": "There are four independent servers.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/what-is-swiggy-mcp/",
+      "quote": "Each server is independent. Wire one, some, or all four - they don't share carts, orders, or sessions.",
+      "label": "sourced"
+    },
+    {
+      "id": "c10",
+      "field": "mcp",
+      "claim": "Together the four servers offer 62 tools.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/what-is-swiggy-mcp/",
+      "quote": "One protocol, four servers, 62 tools, zero vendor lock-in.",
+      "label": "sourced"
+    },
+    {
+      "id": "c11",
+      "field": "mcp",
+      "claim": "Refresh tokens let a five-day access token be renewed.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/authenticate/",
+      "quote": "so the 5-day access token can be refreshed rather than forcing a full re-auth",
+      "label": "sourced"
+    },
+    {
+      "id": "c12",
+      "field": "submission",
+      "claim": "The application asks for your redirect addresses.",
+      "url": "https://mcp.swiggy.com/builders/access/",
+      "quote": "Redirect URI(s) for authentication flows",
+      "label": "sourced"
+    },
+    {
+      "id": "c13",
+      "field": "submission",
+      "claim": "You must acknowledge the Swiggy MCP terms.",
+      "url": "https://mcp.swiggy.com/builders/access/",
+      "quote": "Acknowledgement of Swiggy MCP terms",
+      "label": "sourced"
+    },
+    {
+      "id": "c14",
+      "field": "submission",
+      "claim": "Swiggy asks for a link to a video of the working flow.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "include a link to the video (Loom, Drive, YouTube unlisted - anything we can play)",
+      "label": "sourced"
+    },
+    {
+      "id": "c15",
+      "field": "timing",
+      "claim": "Production follows once staging has been clean for 48 hours.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "Production access once staging has been green for ≥ 48 hours.",
+      "label": "sourced"
+    },
+    {
+      "id": "c16",
+      "field": "timing",
+      "claim": "Platform operators and enterprises usually wait four weeks or more.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "variable - typically 4+ weeks because commercial terms are negotiated per-partner",
+      "label": "sourced"
+    },
+    {
+      "id": "c17",
+      "field": "limits",
+      "claim": "Request caps exist but the numbers are not published.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/rate-limits/",
+      "quote": "Exact caps aren't published here and may change.",
+      "label": "sourced"
+    },
+    {
+      "id": "c18",
+      "field": "limits",
+      "claim": "One page says there is no sandbox and you work on production data.",
+      "url": "https://mcp.swiggy.com/builders/developers/",
+      "quote": "You work directly with production APIs - real restaurants, real menus, real inventory.",
+      "label": "sourced"
+    },
+    {
+      "id": "c19",
+      "field": "limits",
+      "claim": "Another page describes a staging server with seeded data.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "same shape as production, backed by seeded data (no real orders)",
+      "label": "sourced"
+    },
+    {
+      "id": "c20",
+      "field": "requirements",
+      "claim": "Swiggy serves consumers in India only.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/what-is-swiggy-mcp/",
+      "quote": "India-only user base - Swiggy serves Indian consumers.",
+      "label": "sourced"
+    },
+    {
+      "id": "c21",
+      "field": "requirements",
+      "claim": "Layers that hide the Swiggy brand are not allowed.",
+      "url": "https://mcp.swiggy.com/builders/access/",
+      "quote": "Building aggregation layers that hide Swiggy's brand or confuse users",
+      "label": "sourced"
+    },
+    {
+      "id": "c22",
+      "field": "requirements",
+      "claim": "Orders need visible confirmation of items and total.",
+      "url": "https://mcp.swiggy.com/builders/docs/build/ship-to-production/",
+      "quote": "no order is placed without user-visible confirmation of items + total",
+      "label": "sourced"
+    },
+    {
+      "id": "c23",
+      "field": "contact",
+      "claim": "Swiggy publishes one address for redirect allowlisting.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/authenticate/",
+      "quote": "To register a new client redirect URI or scheme, email builders@swiggy.in.",
+      "label": "sourced"
+    },
+    {
+      "id": "c24",
+      "field": "registration",
+      "claim": "One page says credentials are issued after approval.",
+      "url": "https://mcp.swiggy.com/builders/developers/",
+      "quote": "After approval, you receive API credentials and redirect URIs for your integration.",
+      "label": "sourced"
+    },
+    {
+      "id": "c25",
+      "field": "requirements",
+      "claim": "Solo developers may apply.",
+      "url": "https://mcp.swiggy.com/builders/developers/",
+      "quote": "We welcome individual developers, indie hackers, and small teams",
+      "label": "sourced"
+    },
+    {
+      "id": "c26",
+      "field": "requirements",
+      "claim": "Swiggy looks for real end users rather than a demo.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "A concrete use case with real end users (not a sandbox demo).",
+      "label": "sourced"
+    },
+    {
+      "id": "c27",
+      "field": "submission",
+      "claim": "The application asks for a security contact.",
+      "url": "https://mcp.swiggy.com/builders/access/",
+      "quote": "Security contact for your team",
+      "label": "sourced"
+    },
+    {
+      "id": "c28",
+      "field": "submission",
+      "claim": "Staging opens when your redirect addresses are allowlisted.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "staging access is enabled by allowlisting your OAuth redirect details during application review",
+      "label": "sourced"
+    },
+    {
+      "id": "c29",
+      "field": "limits",
+      "claim": "Traffic should ramp up over at least a day.",
+      "url": "https://mcp.swiggy.com/builders/docs/build/ship-to-production/",
+      "quote": "over at least 24 hours so any regression is caught early",
+      "label": "sourced"
+    },
+    {
+      "id": "c30",
+      "field": "mcp",
+      "claim": "The servers are at mcp.swiggy.com/food, /im, /dineout and /scenes.",
+      "url": "https://mcp.swiggy.com/builders/docs/start/what-is-swiggy-mcp/",
+      "quote": "mcp.swiggy.com/food",
+      "label": "unverified",
+      "note": "Listed in a table on this page. A table cell is too short for the quote check to confirm."
+    },
+    {
+      "id": "c31",
+      "field": "capability",
+      "claim": "An agent can search restaurants, browse menus, manage a cart, place food orders and track them.",
+      "url": "https://mcp.swiggy.com/builders/developers/",
+      "quote": "You get access to all four: Swiggy Food (restaurant search, menu browsing, cart management, order placement, tracking)",
+      "label": "sourced"
+    },
+    {
+      "field": "requirements",
+      "claim": "The Swiggy food server is at https://mcp.swiggy.com/food. We called it without signing in and it asked for sign-in.",
+      "url": "https://mcp.swiggy.com/.well-known/oauth-authorization-server",
+      "quote": "\"registration_endpoint\":\"https://mcp.swiggy.com/auth/register\"",
+      "id": "c32",
+      "label": "tested"
+    }
+  ],
+  "actions": [
+    {
+      "id": "order-food",
+      "name": "Order food",
+      "verdict": "review"
+    }
+  ]
+}

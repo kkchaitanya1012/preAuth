@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #14171a; --signal: #eceff1; --muted: #a6aeb7; --hairline: #2f353c; --agent: #4da3ff; --review: #f2b33d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--signal); font-family: Inter, sans-serif; }
+      .scene { position: absolute; inset: 0; background: var(--ground); }
+      .screen { position: absolute; left: 0; top: 0; width: 1920px; height: 900px; overflow: hidden; border-bottom: 2px solid var(--hairline); }
+      .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+      .cam img { position: absolute; left: 0; top: 0; width: 1920px; height: auto; display: block; }
+      .line { position: absolute; left: 108px; right: 108px; top: 948px; font-size: 52px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+      .blue { color: var(--agent); }
+      .amber { color: var(--review); }
+      #hook p { position: absolute; left: 192px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+      #hook-a { top: 330px; font-size: 76px; color: var(--muted); }
+      #hook-b { top: 450px; font-size: 128px; }
+      #hook-c { top: 598px; font-size: 128px; }
+      #mark { position: absolute; left: 192px; top: 268px; width: 420px; height: 130px; overflow: visible; }
+      #end-name { position: absolute; left: 656px; top: 268px; font-size: 112px; line-height: 130px; font-weight: 700; letter-spacing: -0.03em; }
+      #end-line { position: absolute; left: 192px; top: 500px; width: 1500px; font-size: 92px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1920" data-height="1080">
+      <section id="hook" class="clip scene" data-start="0" data-duration="4.39" data-track-index="0" data-track-kind="graphics">
+        <p id="hook-a">Your agent needs Slack.</p>
+        <p id="hook-b">An hour of work,</p>
+        <p id="hook-c">or <span class="amber">weeks of waiting?</span></p>
+      </section>
+
+      <section id="search" class="clip scene" data-start="4.39" data-duration="2.17" data-track-index="0" data-track-kind="graphics">
+        <div class="screen"><div class="cam" id="search-cam" data-layout-allow-overflow>
+          <img id="search-empty" src="assets/home-empty.png" alt="" /><img id="search-typed" src="assets/home-typed.png" alt="" />
+        </div></div>
+        <p class="line" id="search-line">Type any app.</p>
+      </section>
+
+      <section id="live" class="clip scene" data-start="6.56" data-duration="3.27" data-track-index="0" data-track-kind="graphics">
+        <div class="screen"><div class="cam" id="live-cam" data-layout-allow-overflow>
+          <img id="live-1" src="assets/run-a.png" alt="" /><img id="live-2" src="assets/run-b.png" alt="" /><img id="live-3" src="assets/run-c.png" alt="" /><img id="live-4" src="assets/run-d.png" alt="" />
+        </div></div>
+        <p class="line" id="live-line">An agent reads the sources. Code checks every quote.</p>
+      </section>
+
+      <section id="table" class="clip scene" data-start="9.83" data-duration="4.37" data-track-index="0" data-track-kind="graphics">
+        <div class="screen"><div class="cam" id="table-cam" data-layout-allow-overflow>
+          <img id="table-0" src="assets/ov-0.png" alt="" /><img id="table-1" src="assets/ov-1.png" alt="" /><img id="table-2" src="assets/ov-2.png" alt="" />
+        </div></div>
+        <p class="line" id="table-line">Slack: easy for you, <span class="amber">review needed</span> for customers.</p>
+      </section>
+
+      <section id="expect" class="clip scene" data-start="14.2" data-duration="3.27" data-track-index="0" data-track-kind="graphics">
+        <div class="screen"><div class="cam" id="expect-cam" data-layout-allow-overflow>
+          <img src="assets/guide-expect.png" alt="" />
+        </div></div>
+        <p class="line" id="expect-line">See the wait before you build.</p>
+      </section>
+
+      <section id="map" class="clip scene" data-start="17.47" data-duration="3.81" data-track-index="0" data-track-kind="graphics">
+        <div class="screen"><div class="cam" id="map-cam" data-layout-allow-overflow>
+          <img src="assets/canvas-tall.png" alt="" />
+        </div></div>
+        <p class="line" id="map-line"><span class="blue">Blue:</span> your agent does it. White: only you can.</p>
+      </section>
+
+      <section id="end" class="clip scene" data-start="21.28" data-duration="3.72" data-track-index="0" data-track-kind="graphics">
+        <svg id="mark" viewBox="0 0 420 130" fill="none">
+          <path id="mark-rail" d="M112 65 H318" stroke="#4da3ff" stroke-width="26" />
+          <circle id="mark-ring" cx="65" cy="65" r="47" stroke="#4da3ff" stroke-width="26" />
+          <circle id="mark-dot" cx="355" cy="65" r="60" fill="#eceff1" />
+        </svg>
+        <p id="end-name">Pre-Auth</p>
+        <p id="end-line">What stands between you and a working Connect button?</p>
+      </section>
+
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="25" data-track-index="5" data-volume="0.35" data-fade-out="1.6"></audio>
+      <audio id="click-1" src="assets/sfx/click_003.wav" data-start="10.93" data-duration="0.3" data-track-index="6" data-volume="0.6"></audio>
+      <audio id="click-2" src="assets/sfx/click_003.wav" data-start="11.46" data-duration="0.3" data-track-index="6" data-volume="0.6"></audio>
+      <audio id="land" src="assets/sfx/impactSoft_medium_001.wav" data-start="22.0" data-duration="0.4" data-track-index="6" data-volume="0.5"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const blurIn = (el, at) => tl.fromTo(el, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, at);
+      const swap = (el, at) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.03, ease: "none" }, at);
+      // Moves the camera so that (x, y) of the page sits at the top left of the screen, at the given zoom.
+      const cam = (el, from, to, at, duration) =>
+        tl.fromTo(el, { scale: from[2], x: -from[0] * from[2], y: -from[1] * from[2] }, { scale: to[2], x: -to[0] * to[2], y: -to[1] * to[2], duration, ease: "power2.inOut" }, at);
+
+      blurIn("#hook-b", 1.09);
+      blurIn("#hook-c", 2.19);
+
+      cam("#search-cam", [0, 0, 1], [60, 150, 1.42], 4.5, 0.6);
+      blurIn("#search-line", 4.45);
+      swap("#search-typed", 5.34);
+
+      cam("#live-cam", [0, 0, 1], [60, 250, 1.3], 6.7, 0.6);
+      blurIn("#live-line", 6.62);
+      swap("#live-2", 7.64);
+      swap("#live-3", 8.19);
+      swap("#live-4", 8.74);
+
+      cam("#table-cam", [0, 0, 1], [0, 0, 1], 9.83, 0.1);
+      blurIn("#table-line", 9.9);
+      swap("#table-1", 10.93);
+      swap("#table-2", 11.46);
+      tl.to("#table-cam", { scale: 1.35, x: -480 * 1.35, y: -40 * 1.35, duration: 0.6, ease: "power2.inOut" }, 12.02);
+
+      cam("#expect-cam", [0, 0, 1], [70, 262, 1.62], 14.6, 0.6);
+      blurIn("#expect-line", 14.27);
+
+      cam("#map-cam", [0, 0, 1.3], [0, 900, 1.3], 18.02, 2.6);
+      blurIn("#map-line", 17.54);
+
+      tl.fromTo("#mark-ring", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, 21.35);
+      tl.fromTo("#mark-rail", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 21.5);
+      tl.fromTo("#mark-dot", { scale: 0.7, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 21.93);
+      blurIn("#end-name", 22.0);
+      blurIn("#end-line", 22.37);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
