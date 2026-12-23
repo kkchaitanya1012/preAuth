@@ -65,7 +65,7 @@ A found quote proves the words are on the page. It does not prove that our sente
 | Slack guides said the server address was not established | The request above answered it | Address added and marked Tested |
 | Slack guides called "no self-registration" unconfirmed | Slack's published sign-in details name no registration address | Now marked Tested |
 | Swiggy's server address was unverified | The request above | Marked Tested for food orders |
-| The first Linear guide for customers said Easy | Its claims covered only the developer's own workspace | "Easy" for customers now needs a claim about people outside the company. The rerun says Unknown |
+| The first Linear guide for customers said Easy | Its claims covered only the developer's own workspace | The model is now told that "Easy" for customers needs a claim about people outside the company. The rerun says Unknown. Code does not enforce this yet |
 | The first WhatsApp overview was empty | Meta's documents were treated as third-party | Meta's developer pages count as official for its own apps. The rerun found five actions |
 | "My own company" showed Unknown too often | Approval by a workspace admin was read as a review by the provider | The two are now separate |
 | The quote checker missed some real quotes | They were inside tables | Table text is now read correctly |

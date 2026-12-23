@@ -1,77 +1,95 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Pre-Auth: submission</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Pre-Auth: how I scoped and built it</title>
 <style>
-@page{size:A4;margin:16mm 17mm}
-*{box-sizing:border-box}body{font:10.4pt/1.5 Inter,"Helvetica Neue",Arial,sans-serif;color:#1b1f23;margin:0}
-h1{font-size:25pt;line-height:1.12;letter-spacing:-.02em;margin:0 0 3mm}h2{font-size:14.5pt;margin:8mm 0 2mm;letter-spacing:-.01em;break-after:avoid}
-p{margin:0 0 2.6mm}ul,ol{margin:0 0 3mm;padding-left:5mm}li{margin-bottom:1.3mm}
-a{color:#0b62c4}table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.5pt}th,td{text-align:left;vertical-align:top;padding:1.8mm 3mm 1.8mm 0;border-bottom:1px solid #d5dade}tr{break-inside:avoid}
-.links td:first-child{width:44mm;font-weight:600}.todo{background:#ffe9b8;padding:0 1.5mm}
-figure{margin:3mm 0 4mm;break-inside:avoid}img{width:84%;display:block;border-radius:2mm}figcaption{font-size:9pt;color:#555e67;margin-top:1.3mm}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900}
+@page{size:794px 1123px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 13.6px/1.52 Inter,sans-serif;color:#eceff1;background:#14171a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:794px;height:1123px;padding:60px 64px 0;position:relative;overflow:hidden;break-after:page;background:#14171a}
+.page:last-child{break-after:auto}
+h1{font-size:46px;line-height:1.08;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+h2{font-size:30px;line-height:1.14;letter-spacing:-.025em;font-weight:700;text-wrap:balance;max-width:600px}
+h3{font-size:15px;line-height:1.35;font-weight:650}
+.lead{font-size:17px;line-height:1.5;color:#c9d0d6;max-width:600px;margin-top:14px;text-wrap:pretty}
+p{text-wrap:pretty}.m{color:#a6aeb7}
+b{font-weight:600;color:#eceff1}a{color:#8cc4ff;text-underline-offset:3px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:650;font-size:16px;margin-bottom:50px}
+.links{display:grid;grid-template-columns:auto 1fr;gap:7px 26px;margin:28px 0 34px}.links dt{color:#a6aeb7}
+.todo{color:#14171a;background:#f2b33d;border-radius:4px;padding:1px 8px;font-weight:600}
+img{display:block;width:100%;border-radius:10px;border:1px solid #2f353c}
+.foot{position:absolute;left:64px;right:64px;bottom:30px;display:flex;justify-content:space-between;color:#a6aeb7;font-size:11.5px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:12px}
+.lanes{display:flex;gap:26px;margin:22px 0 20px;font-weight:600;font-size:13px}.lanes span{display:flex;align-items:center;gap:9px}.lanes i{width:26px;height:4px;border-radius:2px}
+.map{position:relative;display:flex;gap:24px}.map .rails{flex:none}.map ol{list-style:none;flex:1}.map li{padding-top:5px}.map li p{color:#a6aeb7;font-size:12.6px;line-height:1.46;margin-top:1px}
+.l0 h3{color:#eceff1}.l1 h3{color:#7dbbff}.l2 h3{color:#c0c7ce}
+table{width:100%;border-collapse:collapse}th{font-weight:600;color:#a6aeb7;font-size:12px;text-align:left;padding:0 18px 8px 0}
+td{vertical-align:top;padding:11px 18px 11px 0;border-top:1px solid #2f353c;line-height:1.46}td:first-child{font-weight:600}td+td{color:#c0c7ce}td:last-child,th:last-child{padding-right:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}.cols ul{list-style:none;margin-top:8px}.cols li{padding:8px 0;border-top:1px solid #2f353c;color:#c0c7ce}
+.sec{margin-top:32px}.sec h3{font-size:18px;letter-spacing:-.01em;margin-bottom:8px}
+.learn{display:grid;grid-template-columns:205px 1fr;gap:0 26px;margin-top:22px}.learn>*{padding:16px 0;border-top:1px solid #2f353c}.learn p{color:#c0c7ce}
 </style>
-<h1>Pre-Auth</h1>
-<p style="font-size:12.5pt">Type an app name. Find out what stands between you and a working Connect button, before you write any code.</p>
-<p>APM Integrations take-home, Chaitanya Kalluri</p>
-<table class="links">
-<tr><td>Live experience</td><td>{{LIVE}}</td></tr>
-<tr><td>Source and README</td><td>{{REPO}}</td></tr>
-<tr><td>Demo video</td><td>{{VIDEO}}</td></tr>
-</table>
 
-<h2>The problem, as I understand it</h2>
-<p>A <b>provider OAuth app</b> is how a provider such as Slack knows your product. You register it once, and the provider decides what it may do. Your <b>integration</b> is the code that uses it. A <b>connection</b> is one user agreeing to let it act for them.</p>
-<p>Approval attaches to the first, but users feel it in the third. An OAuth app can work for its developer and be refused for every customer. So "how hard is Slack?" has no answer. "How hard is it for <i>my customers</i> to <i>search messages</i> in Slack?" does. That sentence shaped the product.</p>
+<section class="page">
+<div class="brand"><svg width="38" height="14" viewBox="0 0 38 14" fill="none"><path d="M10 7h16" stroke="#4da3ff" stroke-width="3"/><circle cx="6.5" cy="7" r="4.6" stroke="#4da3ff" stroke-width="3"/><circle cx="31.5" cy="7" r="6" fill="#eceff1"/></svg>Pre-Auth</div>
+<h1>What stands between you and a working Connect button?</h1>
+<p class="lead">Type an app name. Pre-Auth shows what your agent can do there, how hard access is for each audience, and writes one plan: what the agent does, where you step in, and how long you wait.</p>
+<dl class="links"><dt>Live site</dt><dd>{{LIVE}}</dd><dt>Code and README</dt><dd>{{REPO}}</dd><dt>Demo, 25 seconds</dt><dd>{{VIDEO}}</dd><dt>By</dt><dd>Chaitanya Kalluri, APM Integrations take-home</dd></dl>
+<img src="../docs/images/overview.png" alt="">
+<div class="sec"><h3>The insight behind it</h3>
+<p style="color:#c0c7ce">An <b>OAuth app</b> is how a provider knows your product. An <b>integration</b> is your code. A <b>connection</b> is one user saying yes. Approval attaches to the first, but failure shows up in the third: everything works for the developer, then every customer is refused. So "how hard is this app?" is the wrong question. The right one is <b>how hard is this action, for these people?</b> The whole product is built on that unit.</p></div>
+<div class="foot"><span>Pre-Auth</span><span>1 of 5</span></div>
+</section>
 
-<h2>What I built</h2>
-<ol>
-<li><b>Type any app.</b> Saved apps open at once. Otherwise an agent reads the provider's documents live.</li>
-<li><b>See what an agent can do there</b>, and how hard access is for you, your company and your customers.</li>
-<li><b>Tick actions and get one plan:</b> what your agent does, where you must step in, work and waiting time, and whether a video or manual review is needed.</li>
-<li><b>Check and share.</b> Every fact opens to its quote and source, and every page has a link.</li>
-</ol>
-<figure><img src="../docs/images/overview.png"><figcaption>Slack: the same action is easy for you and needs a review for your customers.</figcaption></figure>
-<figure><img src="../docs/images/guide.png"><figcaption>The plan opens with the verdict, who does what, and how long to expect.</figcaption></figure>
+<section class="page">
+<h2>One agent explores. Two models do narrow jobs. Code decides what to trust.</h2>
+<p class="lead" style="font-size:14.5px;max-width:640px">I split the work wherever a mistake would need a different kind of check. More agents would have added cost and more places to be confidently wrong.</p>
+<div class="lanes"><span><i style="background:#eceff1"></i>You</span><span><i style="background:#4da3ff"></i>Model</span><span><i style="background:#7f8995"></i>Plain code</span></div>
+<div class="map">{{MAP}}</div>
+<div class="sec" style="margin-top:26px"><h3>Two agents I designed and did not ship</h3>
+<p style="color:#c0c7ce"><b>Skeptic</b> would question whether a quote truly supports its claim, and could only lower trust. I put code checks first because they can be tested. <b>Setup tester</b> would try the real setup in a browser and log where it stops. It needs a person's login, so it cannot run unattended.</p></div>
+<div class="foot"><span>Agents</span><span>2 of 5</span></div>
+</section>
 
-<h2>Key decisions</h2>
-<table><tr><th>Decision</th><th>Why</th></tr>
-<tr><td>Rate each action for each audience, not the app</td><td>One score per app is wrong for most readers</td></tr>
-<tr><td>Ask only for the app name</td><td>My first version also asked for the action and audience. A developer new to an app cannot know those yet</td></tr>
-<tr><td>Mark each step Agent, "Agent drafts, you approve", or Only you</td><td>Logins, payments, terms and submissions stay with a person. Code enforces this</td></tr>
-<tr><td>Show work and waiting separately</td><td>Two hours of work and ten weeks of review are different problems</td></tr>
-<tr><td>Let code grant trust, not the model</td><td>Code re-reads each page and looks for the quote. A model cannot confirm its own claim</td></tr>
-<tr><td>Allow "Unknown"</td><td>A confident wrong answer costs more than an honest gap</td></tr></table>
+<section class="page">
+<h2>Product decisions, and what each one costs</h2>
+<table style="margin-top:22px"><tr><th style="width:29%">Decision</th><th style="width:38%">Why</th><th>The cost I accepted</th></tr>
+<tr><td>Ask only for the app name</td><td>Version one asked for action and audience first. A developer new to an app cannot know those yet.</td><td>Research has to be broader, so the first run takes about two minutes.</td></tr>
+<tr><td>Overview first, plan second</td><td>People decide what to build after seeing what is possible. Several actions make one plan.</td><td>Two steps to reach the instructions.</td></tr>
+<tr><td>Name an owner for every step</td><td>"Where do I have to step in?" is the question that decides someone's week.</td><td>The rules are strict, so an agent sometimes gets less than it could do.</td></tr>
+<tr><td>Separate work from waiting</td><td>Two hours of work and ten weeks of review need different plans.</td><td>No single tidy number.</td></tr>
+<tr><td>Let the product say Unknown</td><td>A confident wrong answer can waste weeks. A gap costs one email.</td><td>Some pages look less complete.</td></tr>
+<tr><td>Save every finished run</td><td>The next person gets it at once, and the library grows with use.</td><td>Saved pages get old, so each shows its check date.</td></tr></table>
+<div class="sec"><h3>Scope: what the product does, and where it stops</h3>
+<p class="m">My test for each feature: does it help a developer find a blocker earlier, or trust the answer more?</p>
+<div class="cols" style="margin-top:12px"><div><h3 style="font-size:14px;margin:0">Built</h3><ul><li>Live lookup for any app name or website</li><li>Difficulty by action and audience</li><li>One plan for several chosen actions</li><li>Map of agent steps and human steps</li><li>Quote and source behind every fact</li><li>Shareable links and a saved library</li></ul></div>
+<div><h3 style="font-size:14px;margin:0">Left out</h3><ul><li>Filling in provider consoles: needs your login</li><li>Accounts and teams: a link is enough to share</li><li>Chat: a plan is easier to check and pass on</li><li>Tracking an approval after submission</li><li>Automatic refresh of saved guides</li><li>A large catalogue of prepared apps</li></ul></div></div></div>
+<div class="foot"><span>Decisions and scope</span><span>3 of 5</span></div>
+</section>
 
-<h2>Scope</h2>
-<p>I put the effort into finding blockers early and proving them. The expensive surprise is learning in week three that you needed ten active workspaces before you could apply. I left out filling in provider consoles, accounts and teams, and producing 100 guides. Every finished run is saved, so the library can grow with use.</p>
-<table><tr><th>Example</th><th>Why it is included</th><th>For your customers</th></tr>
-<tr><td>Slack</td><td>Easy inside your workspace, hard outside it</td><td>Marketplace review, after 10 active workspaces</td></tr>
-<tr><td>WhatsApp</td><td>Proof is the work</td><td>App Review, with a recording for each permission</td></tr>
-<tr><td>LinkedIn</td><td>Who you are matters</td><td>Two reviews, only for registered organizations</td></tr>
-<tr><td>Swiggy</td><td>Access by invitation</td><td>Every application is reviewed</td></tr>
-<tr><td>Linear</td><td>Clients register themselves</td><td>Unknown: the sources do not settle it</td></tr>
-<tr><td>Notion</td><td>Unprepared live run: 2 min 5 s, $0.07</td><td>Easy for most actions</td></tr></table>
+<section class="page">
+<h2>What I learned by getting it wrong</h2>
+<div class="learn">
+<h3>Users cannot answer questions about something they have not seen</h3><p>My first screen was a form. It assumed the knowledge people came to get. Removing it changed the product from "answer my question" to "show me what is possible".</p>
+<h3>Prompts request, code guarantees</h3><p>An early plan said Easy for customers, using evidence about one person's own workspace. Code now turns any verdict without confirmed support into Unknown. Checking that the evidence covers the right audience is still only an instruction to the model, and I count that as a weak spot.</p>
+<h3>A real quote can still prove nothing</h3><p>The first check only asked "is this text on the page?" Headings passed. Now a quote must be a real passage and must contain every number, address and permission name that the claim states.</p>
+<h3>"Official source" is a product decision</h3><p>I trusted only pages on the app's own domain. One app keeps its rules on its parent company's site, so every good source was rejected and the page came back empty.</p>
+<h3>Agents stop early</h3><p>The Researcher often finished with key questions unanswered. Code now compares its claims with a fixed list of topics and sends it back once.</p>
+<h3>Empty and blocked must look different</h3><p>"We found nothing" and "you cannot do this" lead to opposite actions. A run that ends without claims now fails openly instead of saving a blank page.</p>
+<h3>The hard part is rarely code</h3><p>Blockers are usually about who you are or who already uses you: a registered company, existing customers, a recorded demo. That is why the plan opens with what it needs from you, not with setup steps.</p>
+<h3>Asking beats reading</h3><p>One request to a provider's real server, without signing in, settled two questions that its documents left open.</p>
+</div>
+<div class="foot"><span>Learnings</span><span>4 of 5</span></div>
+</section>
 
-<h2>How I used agents</h2>
-<p>One model step finds the app, one researches it, and one writes the guide from checked claims. Two steps are plain code: the first verifies quotes and grants trust labels, and the second corrects step owners, verdicts and times. Agents read twelve pages in a minute but are poor at knowing when they are wrong. I also used Claude Code to build the project and to check the evidence.</p>
-<figure><img src="../docs/images/live-run.png"><figcaption>A real run on Notion, an app with no saved guide.</figcaption></figure>
-
-<h2>What I tested, corrected and could not verify</h2>
-<ul>
-<li><b>Tested:</b> five official servers were contacted without signing in. This settled two questions left open in the Slack guide: the server address, and that clients cannot register themselves.</li>
-<li><b>Sourced:</b> every quote in the example guides was found again on its live page. With Claude Code, 13 important claims were also compared with the text around them. All held.</li>
-<li><b>Corrected:</b> an early Linear guide said Easy without enough proof. The first WhatsApp overview came back empty because Meta's documents were treated as third-party. Each led to a new rule in code.</li>
-<li><b>Not verified:</b> no sign-in, app registration or approval was attempted, so steps come from documents. No person has reviewed the guides yet. Hands-on times are estimates and are labelled that way.</li>
-</ul>
-
-<h2>What I learned</h2>
-<ul>
-<li><b>The hard part is often not technical.</b> Slack wants active workspaces and LinkedIn wants a registered organization. Code fixes neither.</li>
-<li><b>Requirements can be circular.</b> Slack's MCP server is closed to unlisted apps, but listing needs 10 active workspaces.</li>
-<li><b>Recordings are a common hidden cost.</b> Slack, WhatsApp, LinkedIn and Swiggy all ask for one.</li>
-<li><b>A real quote can still fail to support a claim.</b> Finding it is necessary but not enough.</li>
-<li><b>Prompts request, code guarantees.</b> Every rule that mattered moved into code with a test.</li>
-</ul>
-
-<h2>Limitations and next steps</h2>
-<p>Saved guides do not refresh themselves. A second model that challenges claims was planned but not built, and a full security audit has not been done. Next I would complete one real setup in Linear, have a person review each example, and watch three developers use a guide without help.</p>
-</html>
+<section class="page">
+<h2>Limits, evidence and what comes next</h2>
+<div class="sec" style="margin-top:24px"><h3>Limits I set on purpose</h3>
+<table><tr><td style="width:29%">Each run</td><td>10 searches and 15 page reads. 7 of those reads are reserved for the Verifier, so research can never use up the budget for checking it.</td></tr>
+<tr><td>Spending</td><td>Research stops at $0.30, which leaves money to write the answer. A new app has typically cost about $0.07 and a plan about $0.04.</td></tr>
+<tr><td>The site, each day</td><td>5 new apps and 25 plans in total. 2 and 8 for each visitor. Saved pages are free to open.</td></tr>
+<tr><td>The agent</td><td>Read-only tools. It opens only pages that came from search, a page it read, or the provider. Text on a page is treated as data, never as instructions.</td></tr></table></div>
+<div class="cols sec"><div><h3>What I checked</h3><ul><li>Every quote in the example guides was found again on its live page</li><li>13 key claims were compared with the text around them, using Claude Code. All held</li><li>5 official servers were contacted without signing in</li><li>110 automated tests pass</li></ul></div>
+<div><h3>What is still weak</h3><ul><li>Nobody has followed a plan to an approval</li><li>No person has reviewed the guides. Each page says so</li><li>Hands-on times are estimates and are labelled that way</li><li>Whether evidence fits the audience is judged by a model, not by code</li><li>A full security audit has not been done</li></ul></div></div>
+<div class="sec"><h3>Examples</h3><p style="color:#c0c7ce">The library ships with Slack, WhatsApp, LinkedIn, Swiggy, Linear and Notion. I chose them because access fails in different ways: marketplace review, proof on video, company status, invitation, and self-registration. Notion was run live without preparation, in 2 minutes 5 seconds.</p></div>
+<div class="sec"><h3>What I would do next</h3><p style="color:#c0c7ce">First, complete one real setup and mark which steps were tested. Then watch three developers use a plan without help, because "useful without explanation" is a claim I have not proved. After that, add the Skeptic and measure it against claims I know are wrong. Success is a developer who finds the blocker before writing code.</p></div>
+<div class="foot"><span>Built with Next.js, TypeScript and Claude Code</span><span>5 of 5</span></div>
+</section></html>

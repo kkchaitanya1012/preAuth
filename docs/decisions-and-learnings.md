@@ -83,7 +83,7 @@ I also used Claude Code to build the project, and to probe sign-in endpoints and
 **About agents and evidence**
 
 - **A quote that exists can still fail to support the claim.** Finding it proves the words are on the page, nothing more. Very short quotes are now marked down.
-- **Prompts request, code guarantees.** Every rule that mattered ended up in code with a test.
+- **Prompts request, code guarantees.** The rules on trust, step owners and spending are in code with tests. One is not: checking that evidence covers the right audience is still an instruction to the model.
 - **"Official source" is harder than matching a domain.** WhatsApp's documents live on Meta's developer site, so the first WhatsApp overview rejected all of them and came back empty.
 - **Asking the server beats reading about it.** One unauthenticated request settled two Slack questions that the documents had left open.
 - **An empty result must look different from a hard one.** "We found nothing" and "you are blocked" need separate words.

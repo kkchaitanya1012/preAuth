@@ -55,34 +55,29 @@ Approval attaches to the first, but users feel it in the third: an OAuth app can
 
 The reasoning, and what changed my mind, is in [decisions and learnings](docs/decisions-and-learnings.md).
 
-## Example apps
+**Examples.** The library ships with Slack, WhatsApp, LinkedIn, Swiggy, Linear and Notion, because access fails differently in each: marketplace review, proof on video, company status, invitation, and self-registration. Notion was run live without preparation.
 
-| App | Why it is here | For your customers |
-|---|---|---|
-| Slack | Easy inside your workspace, hard outside it | Marketplace review, after 10 active workspaces |
-| WhatsApp | Proof is the work | App Review, with a recording for each permission |
-| LinkedIn | Who you are matters | Two reviews, open only to registered organizations |
-| Swiggy | Access by invitation | Every application is reviewed |
-| Linear | Clients register themselves | Unknown: the sources do not settle it |
-| Notion | Generated live, unprepared | Easy for most actions, no marketplace review |
+## How many agents, and why
 
-## How agents are used
+**One agent explores, two model calls do narrow jobs, and code decides what to trust.** I split the work wherever a mistake would need a different kind of check.
 
-```
-App finder    model   name to at most three candidates, you confirm
-Researcher    model   searches, reads pages, returns claims with quotes
-Verifier      code    re-reads each source, grants or refuses the label
-Writer        model   writes only from checked claims
-Rules         code    corrects step owners, verdicts and times
-```
+| Role | Type | Why it is separate | What limits it |
+|---|---|---|---|
+| App finder | Model, one call | Names are ambiguous | Can only return domains that search found. You confirm |
+| Researcher | Agent with tools | Every provider hides its rules somewhere different, so the path cannot be scripted | Read-only tools. Returns claims with quotes, never the guide |
+| Verifier | Code | A model would be marking its own work | Grants trust only when the quote is on the provider's own page |
+| Writer | Model, one call | Sees only labelled claims, never raw pages | Cannot raise a label |
+| Rules | Code | Some mistakes are too costly to leave to a prompt | Gives logins, payments, terms and submissions to a person |
 
-Each run has a limit on searches, pages and cost. The site has daily limits as well.
+Two more were designed and not built: a **Skeptic** that questions whether a quote supports its claim, and a **Setup tester** that tries the real setup.
+
+**Limits for each run:** 10 searches and 15 page reads, with 7 reads reserved for the Verifier. Research stops at $0.30. **For the site each day:** 5 new apps and 25 plans, and 2 and 8 for each visitor. These daily limits can be changed in `.env.local`.
 
 ## What was tested, sourced and left uncertain
 
 - **Tested:** five official servers were contacted without signing in. This settled two questions Slack's documents had left open. No sign-in or approval was attempted.
 - **Sourced:** every quote in the example guides was found again on its live page. 13 important claims were also compared with the text around them, and all held.
-- **Corrected:** an early Linear guide said Easy without enough proof, and the first WhatsApp overview came back empty. Both led to a new rule in the code.
+- **Corrected:** an early Linear guide said Easy without enough proof, and the first WhatsApp overview came back empty. Both led to a stricter rule.
 - **Uncertain:** each guide has a "What we could not settle" section.
 
 Full list: [what was checked, corrected and left open](docs/evidence.md).
@@ -92,7 +87,7 @@ Full list: [what was checked, corrected and left open](docs/evidence.md).
 - The hard part is often not technical. Slack wants active workspaces and LinkedIn wants a registered organization. Code fixes neither.
 - Requirements can be circular. Slack's MCP server is closed to unlisted apps, but listing needs 10 active workspaces.
 - A real quote can still fail to support a claim, so finding it is necessary but not enough.
-- Prompts request, code guarantees. Every rule that mattered moved into code with a test.
+- Prompts request, code guarantees. Trust, step owners and spending are enforced in code with tests.
 - One request to the real server can beat ten pages about it.
 
 ## Run it
@@ -128,6 +123,7 @@ npm run probe                              # asks official servers how clients c
 - **Nobody has followed a guide to an approval.** The steps come from documents, not from completed setups.
 - **No person has reviewed the example guides yet.** Each page says so.
 - **Hands-on times are estimates** and are labelled Unverified.
+- **Whether evidence fits the audience is judged by a model**, not enforced by code.
 - **A quote check is not a meaning check.** A second model to challenge claims was planned and is not built.
 - **Saved guides do not refresh themselves.** Each shows the date its sources were checked.
 - **Supabase storage is written but has not been run** against a real database.
@@ -143,6 +139,7 @@ npm run probe                              # asks official servers how clients c
 | `guides/` | Example guides shipped with the code |
 | `docs/` | Decisions, evidence, images and the demo |
 | `logs/` | Results of server checks |
+| `submission/` | Source of the submission PDF |
 | `PLAN.MD`, `PRODUCT.md`, `DESIGN.md` | Working plan, product notes and design system |
 
 Built with Next.js, TypeScript and Claude Code.
